@@ -1,4 +1,4 @@
-# assets/ptx/
+# assets/demo_ptx/
 
 示例 PTX 程序。
 

@@ -74,7 +74,7 @@ cmake --build build -j
 
 `gpu-sim-cli` defaults to repo-relative inputs:
 
-- PTX: `assets/ptx/demo_kernel.ptx`
+- PTX: `assets/demo_ptx/demo_kernel.ptx`
 - PTX ISA map: `assets/ptx_isa/demo_ptx64.json`
 - Instruction descriptor: `assets/inst_desc/demo_desc.json`
 - Config: `assets/configs/demo_config.json`
@@ -107,7 +107,7 @@ You can also specify output paths:
 
 ```bash
 ./build/gpu-sim-cli \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
@@ -208,7 +208,7 @@ A demo config is provided:
 ```bash
 ./build/gpu-sim-cli \
   --config assets/configs/demo_modular_selectors.json \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --grid 4,1,1 \
@@ -254,18 +254,18 @@ Defaults
 Example run (from repo root)
 
 ```bash
-./build/gpu-sim-cli --ptx assets/ptx/demo_kernel.ptx --grid 2,1,1 --block 32,1,1
+./build/gpu-sim-cli --ptx assets/demo_ptx/demo_kernel.ptx --grid 2,1,1 --block 32,1,1
 ```
 
 ## SIMT divergence demo (M5)
 
-The repo provides a minimal divergent `bra` example PTX: `assets/ptx/demo_divergence.ptx`.
+The repo provides a minimal divergent `bra` example PTX: `assets/demo_ptx/demo_divergence.ptx`.
 
 Example run
 
 ```bash
 ./build/gpu-sim-cli \
-  --ptx assets/ptx/demo_divergence.ptx \
+  --ptx assets/demo_ptx/demo_divergence.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
@@ -340,7 +340,7 @@ The repo includes a minimal end-to-end demo path to validate:
 From the repo root:
 
 ```bash
-./build/gpu-sim-cli --ptx assets/ptx/write_out.ptx --io-demo
+./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo
 ```
 
 Expected: the console prints `io-demo u32 result: 42`, and trace/stats are produced as usual (default under `out/`).

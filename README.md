@@ -207,7 +207,7 @@ More details: `cuda/docs/doc_build/cuda-shim-build.md`, `docs/doc_user/scripts.m
 
 ```bash
 ./build/gpu-sim-cli \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
@@ -220,7 +220,7 @@ More details: `cuda/docs/doc_build/cuda-shim-build.md`, `docs/doc_user/scripts.m
 For the kernel I/O path:
 
 ```bash
-./build/gpu-sim-cli --ptx assets/ptx/write_out.ptx --io-demo
+./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo
 ```
 
 More details: `docs/doc_user/cli.md`.

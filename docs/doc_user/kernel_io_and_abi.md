@@ -58,14 +58,14 @@ PTX kernel 的参数通常声明在 `.entry` 签名中，例如：
 
 ## 4) 端到端演示：write_out
 
-示例 PTX：`assets/ptx/write_out.ptx`
+示例 PTX：`assets/demo_ptx/write_out.ptx`
 - 读取 `.param out_ptr`
 - 写一个固定值 `42` 到 `*out_ptr`
 
 运行：
 
 ```bash
-./build/gpu-sim-cli --ptx assets/ptx/write_out.ptx --io-demo
+./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo
 ```
 
 预期：

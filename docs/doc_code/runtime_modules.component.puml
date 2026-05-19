@@ -60,7 +60,7 @@ component "File IO" as FileIO
 
 ' ===== Primary on-disk artifacts =====
 
-artifact "PTX text\nassets/ptx/*.ptx" as PTX
+artifact "PTX text\nassets/demo_ptx/*.ptx" as PTX
 artifact "PTX ISA map JSON\nassets/ptx_isa/*.json" as IsaJson
 artifact "Inst desc JSON\nassets/inst_desc/*.json" as DescJson
 artifact "App config JSON\nassets/configs/*.json" as CfgJson

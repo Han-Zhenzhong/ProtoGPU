@@ -51,7 +51,7 @@
 ```bash
 ./build/gpu-sim-cli \
   --config assets/configs/demo_parallel_config.json \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --grid 4,1,1 \
   --block 32,1,1 \
   --trace out/parallel.trace.jsonl \

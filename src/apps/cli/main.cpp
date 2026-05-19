@@ -13,7 +13,7 @@
 namespace {
 
 struct Args final {
-  std::string ptx = "assets/ptx/demo_kernel.ptx";
+  std::string ptx = "assets/demo_ptx/demo_kernel.ptx";
   std::string ptx_isa = "assets/ptx_isa/demo_ptx64.json";
   std::string inst_desc = "assets/inst_desc/demo_desc.json";
   std::string config = "assets/configs/demo_config.json";
@@ -139,7 +139,7 @@ int main(int argc, char** argv) {
       launch.warp_size = cfg.sim.warp_size;
 
       // IO demo expects the kernel to have a single param: .param .u64 out_ptr
-      // Example PTX: assets/ptx/write_out.ptx
+      // Example PTX: assets/demo_ptx/write_out.ptx
       auto dev_out = rt.device_malloc(4, 4);
       auto host_out = rt.host_alloc(4);
 

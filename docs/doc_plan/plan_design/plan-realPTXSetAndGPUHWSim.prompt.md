@@ -8,7 +8,7 @@
 1. 冻结 PTX 版本范围与覆盖矩阵，落到 docs/doc_plan/plan_design/ 并引用 [docs/doc_design/modules/03_instruction_system.md](../../doc_design/modules/03_instruction_system.md) 与 [docs/doc_design/modules/02_frontend.md](../../doc_design/modules/02_frontend.md)。
 	- 当前 PTX 基线（6.4 冻结子集）规格表见 [docs/doc_spec/ptx64_baseline.md](../../doc_spec/ptx64_baseline.md)。
 	- 以其中的 “tiny GPT-2 bring-up baseline（M1–M4 级）” 作为 Tier-0 覆盖：每个 form 都必须同时具备 `ptx_isa` entry、`inst_desc` 语义、以及最小回归（CTests/fixtures）。
-2. 对齐资产与实现的 PTX 版本命名，明确 “demo kernels .version/.target” 与 “ptx_isa 映射文件” 的关系，并消除命名歧义（现有示例见 [assets/ptx/demo_kernel.ptx](../../../assets/ptx/demo_kernel.ptx) 与 [assets/ptx_isa/demo_ptx64.json](../../../assets/ptx_isa/demo_ptx64.json)）。
+2. 对齐资产与实现的 PTX 版本命名，明确 “demo kernels .version/.target” 与 “ptx_isa 映射文件” 的关系，并消除命名歧义（现有示例见 [assets/demo_ptx/demo_kernel.ptx](../../../assets/demo_ptx/demo_kernel.ptx) 与 [assets/ptx_isa/demo_ptx64.json](../../../assets/ptx_isa/demo_ptx64.json)）。
 3. 定义一个“硬件型号=架构 profile”基线（no-cache、可替换调度/并行模式/内存语义强弱），在 docs/doc_plan/plan_design/ 建 profile 表，并与 [docs/doc_design/modules/10_modular_hw_sw_mapping.md](../../doc_design/modules/10_modular_hw_sw_mapping.md) 和 [docs/doc_spec/gpu_block_diagram.puml](../../doc_spec/gpu_block_diagram.puml) 对齐。
 	- 当前工程硬件基线为 sm70，具体条目表见 [docs/doc_spec/sm70_profile.md](../../doc_spec/sm70_profile.md)。
 	- profile 设计必须显式覆盖其附录约束：Control-flow uniform-only（M4 bring-up）、`no_cache_addrspace` 的可观察行为边界、以及 deterministic/parallel 的回归口径。

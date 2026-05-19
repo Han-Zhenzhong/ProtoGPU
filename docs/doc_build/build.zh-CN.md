@@ -69,7 +69,7 @@ cmake --build build -j
 
 `gpu-sim-cli` 默认参数使用仓库内的相对路径资源：
 
-- PTX：`assets/ptx/demo_kernel.ptx`
+- PTX：`assets/demo_ptx/demo_kernel.ptx`
 - PTX ISA map：`assets/ptx_isa/demo_ptx64.json`
 - 指令描述：`assets/inst_desc/demo_desc.json`
 - 配置：`assets/configs/demo_config.json`
@@ -100,7 +100,7 @@ cmake --build build -j
 
 ```bash
 ./build/gpu-sim-cli \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
@@ -196,7 +196,7 @@ ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"
 ```bash
 ./build/gpu-sim-cli \
   --config assets/configs/demo_modular_selectors.json \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --grid 4,1,1 \
@@ -239,18 +239,18 @@ CLI 参数
 运行示例（从仓库根目录）
 
 ```bash
-./build/gpu-sim-cli --ptx assets/ptx/demo_kernel.ptx --grid 2,1,1 --block 32,1,1
+./build/gpu-sim-cli --ptx assets/demo_ptx/demo_kernel.ptx --grid 2,1,1 --block 32,1,1
 ```
 
 ## SIMT 分歧演示（M5）
 
-仓库提供了一个最小的 divergent `bra` 示例 PTX：`assets/ptx/demo_divergence.ptx`。
+仓库提供了一个最小的 divergent `bra` 示例 PTX：`assets/demo_ptx/demo_divergence.ptx`。
 
 运行示例
 
 ```bash
 ./build/gpu-sim-cli \
-  --ptx assets/ptx/demo_divergence.ptx \
+  --ptx assets/demo_ptx/demo_divergence.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
@@ -318,7 +318,7 @@ CLI 参数
 从仓库根目录：
 
 ```bash
-./build/gpu-sim-cli --ptx assets/ptx/write_out.ptx --io-demo
+./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo
 ```
 
 预期：终端打印一行 `io-demo u32 result: 42`，同时照常输出 trace/stats（默认到 `out/`）。

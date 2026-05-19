@@ -88,8 +88,8 @@ if [[ -f "$SCRIPT_DIR/run_cuda_shim_e2e_warp_reduce_add_demo_alternative_cu.sh" 
   bash "$SCRIPT_DIR/run_cuda_shim_e2e_warp_reduce_add_demo_alternative_cu.sh" "$BUILD_DIR"
 fi
 
-PTX="assets/ptx/demo_kernel.ptx"
-PTX_DIVERGE="assets/ptx/demo_divergence.ptx"
+PTX="assets/demo_ptx/demo_kernel.ptx"
+PTX_DIVERGE="assets/demo_ptx/demo_divergence.ptx"
 PTX_ISA="assets/ptx_isa/demo_ptx64.json"
 INST_DESC="assets/inst_desc/demo_desc.json"
 CONFIG_JSON="assets/configs/demo_config.json"
@@ -300,7 +300,7 @@ fi
 echo "[integration] io-demo: write_out.ptx"
 set +e
 "$CLI" \
-  --ptx "assets/ptx/write_out.ptx" \
+  --ptx "assets/demo_ptx/write_out.ptx" \
   --ptx-isa "$PTX_ISA" \
   --inst-desc "$INST_DESC" \
   --config "$CONFIG_JSON" \

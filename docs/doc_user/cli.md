@@ -22,7 +22,7 @@
 
 When running from the repo root, the defaults are:
 
-- PTX: `assets/ptx/demo_kernel.ptx`
+- PTX: `assets/demo_ptx/demo_kernel.ptx`
 - PTX ISA map: `assets/ptx_isa/demo_ptx64.json`
 - Instruction descriptor (inst_desc): `assets/inst_desc/demo_desc.json`
 - Config: `assets/configs/demo_config.json`
@@ -31,7 +31,7 @@ When running from the repo root, the defaults are:
 
 ```bash
 ./build/gpu-sim-cli \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
@@ -248,7 +248,7 @@ Purpose
 Run
 
 ```bash
-./build/gpu-sim-cli --ptx assets/ptx/write_out.ptx --io-demo
+./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo
 ```
 
 Expected

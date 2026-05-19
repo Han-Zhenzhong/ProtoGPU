@@ -2,7 +2,7 @@
 
 本文档定义 ProtoGPU 当前阶段的 **PTX 6.4 基线**：
 - 作为“完整仿真”对外口径的 PTX 输入约束
-- 作为 `assets/ptx/*.ptx`、`assets/ptx_isa/*.json`、`assets/inst_desc/*.json` 的对齐依据
+- 作为 `assets/demo_ptx/*.ptx`、`assets/ptx_isa/*.json`、`assets/inst_desc/*.json` 的对齐依据
 - 作为后续扩展到 PTX 7.x/8.x 的兼容层边界（增量目标）
 
 > 说明：ProtoGPU 的前端当前以“tokenization + 映射”的方式处理 PTX；部分 header/directive 目前属于 **约定**（资产一致性），未必在代码里强制校验。
@@ -13,9 +13,9 @@
 
 | 项 | 基线值 | 资产/实现落点 |
 |---|---|---|
-| PTX 版本（对外口径） | `.version 6.4` | demo 资产：`assets/ptx/demo_kernel.ptx`、`assets/ptx/write_out.ptx` |
-| 硬件 target（对外口径） | `.target sm_70` | demo 资产：`assets/ptx/*.ptx`；硬件基线见 `docs/doc_spec/sm70_profile.md` |
-| 地址宽度（PTX header） | `.address_size 64` | demo 资产：`assets/ptx/*.ptx` |
+| PTX 版本（对外口径） | `.version 6.4` | demo 资产：`assets/demo_ptx/demo_kernel.ptx`、`assets/demo_ptx/write_out.ptx` |
+| 硬件 target（对外口径） | `.target sm_70` | demo 资产：`assets/demo_ptx/*.ptx`；硬件基线见 `docs/doc_spec/sm70_profile.md` |
+| 地址宽度（PTX header） | `.address_size 64` | demo 资产：`assets/demo_ptx/*.ptx` |
 | 输入模型 | PTX asm text → tokenized insts → `ptx_isa` map → IR InstRecord → `inst_desc` 展开 | 代码路径：`Parser` / `PtxIsaMapper` / `DescriptorRegistry` / `SimtExecutor` |
 
 ---
@@ -110,7 +110,7 @@ ProtoGPU 将“PTX 指令形态”与“IR 语义（inst_desc）”解耦：
 - `ret`：`()`
 
 对应资产：
-- demo PTX：`assets/ptx/demo_kernel.ptx`
+- demo PTX：`assets/demo_ptx/demo_kernel.ptx`
 - demo PTX ISA map：`assets/ptx_isa/demo_ptx64.json`
 
 ---

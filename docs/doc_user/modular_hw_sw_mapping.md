@@ -118,7 +118,7 @@
 ```bash
 ./build/gpu-sim-cli \
   --config assets/configs/demo_modular_selectors.json \
-  --ptx assets/ptx/demo_kernel.ptx \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx_isa/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --grid 4,1,1 \
