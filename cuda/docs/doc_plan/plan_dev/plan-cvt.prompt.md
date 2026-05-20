@@ -5,8 +5,8 @@ Implement `cvt` in a narrow, testable slice driven by clang-generated PTX used b
 ### Steps
 1. Freeze v1 surface: support only `cvt.rn.f32.u32` (`reg <- reg`).
 2. Wire frontend assets:
-- Add PTX ISA entry in `assets/ptx2ir/demo_ptx64.json`.
-- Add descriptor entry in `assets/ir2uop/demo_desc.json`.
+- Add PTX ISA entry in `assets/ptx2ir/ptx64_ir_maps.json`.
+- Add descriptor entry in `assets/ir2uop/ir_uop_maps.json`.
  - Use `type_mod: u32` for `cvt.rn.f32.u32` because current parser keeps the trailing type token.
 3. Wire contracts/parser glue:
 - Ensure `MicroOpOp::Cvt` exists and `CVT` token maps in descriptor parser.

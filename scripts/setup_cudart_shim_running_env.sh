@@ -134,14 +134,14 @@ fi
 
 # Optional: point the shim at the repo demo assets if they exist and callers
 # haven't already overridden them.
-if [[ -z "${GPUSIM_CONFIG:-}" && -f "$_GPUSIM_REPO_ROOT/assets/sim_configs/demo_config.json" ]]; then
-	_gpusim_set "GPUSIM_CONFIG" "$_GPUSIM_REPO_ROOT/assets/sim_configs/demo_config.json"
+if [[ -z "${GPUSIM_CONFIG:-}" && -f "$_GPUSIM_REPO_ROOT/assets/sim_configs/sim_simple_config.json" ]]; then
+	_gpusim_set "GPUSIM_CONFIG" "$_GPUSIM_REPO_ROOT/assets/sim_configs/sim_simple_config.json"
 fi
-if [[ -z "${GPUSIM_PTX_ISA:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ptx2ir/demo_ptx64.json" ]]; then
-	_gpusim_set "GPUSIM_PTX_ISA" "$_GPUSIM_REPO_ROOT/assets/ptx2ir/demo_ptx64.json"
+if [[ -z "${GPUSIM_PTX_ISA:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ptx2ir/ptx64_ir_maps.json" ]]; then
+	_gpusim_set "GPUSIM_PTX_ISA" "$_GPUSIM_REPO_ROOT/assets/ptx2ir/ptx64_ir_maps.json"
 fi
-if [[ -z "${GPUSIM_INST_DESC:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ir2uop/demo_desc.json" ]]; then
-	_gpusim_set "GPUSIM_INST_DESC" "$_GPUSIM_REPO_ROOT/assets/ir2uop/demo_desc.json"
+if [[ -z "${GPUSIM_INST_DESC:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ir2uop/ir_uop_maps.json" ]]; then
+	_gpusim_set "GPUSIM_INST_DESC" "$_GPUSIM_REPO_ROOT/assets/ir2uop/ir_uop_maps.json"
 fi
 
 if [[ $_GPUSIM_IS_SOURCED -eq 1 ]]; then

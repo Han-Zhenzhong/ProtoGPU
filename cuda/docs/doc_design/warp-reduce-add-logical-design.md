@@ -92,7 +92,7 @@ Not required for v1 acceptance.
 
 ## 5.1 PTX ISA mapping asset
 
-File: `assets/ptx2ir/demo_ptx64.json`
+File: `assets/ptx2ir/ptx64_ir_maps.json`
 
 Add opcode mapping so frontend parser can emit IR opcode `warp_reduce_add`.
 
@@ -102,7 +102,7 @@ Compatibility boundary:
 
 ## 5.2 Instruction descriptor asset
 
-File: `assets/ir2uop/demo_desc.json`
+File: `assets/ir2uop/ir_uop_maps.json`
 
 Add descriptor entry for `warp_reduce_add` with:
 - Operand kinds: `[reg, reg]` (`dst, src`).

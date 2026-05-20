@@ -81,7 +81,7 @@ Purpose: run `gpu-sim-cli` along a demo path and perform minimal validation:
 - smoke: run a demo kernel (verify trace/stats artifacts exist and are non-empty)
 - trace metadata: verify trace contains a one-time `RUN_START` (to observe profile/components selection)
 - io-demo: run `--io-demo` (verify stdout contains `io-demo u32 result: 42`)
-- modular selectors: run `assets/sim_configs/demo_modular_selectors.json` and verify the selector string is observable in the trace
+- modular selectors: run `assets/sim_configs/sim_modular_selectors_config.json` and verify the selector string is observable in the trace
 
 Also (if `ctest` exists), it runs:
 

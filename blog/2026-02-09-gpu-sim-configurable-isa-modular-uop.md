@@ -10,11 +10,11 @@ ProtoGPU 的执行链路并不是把每条 PTX 指令直接硬编码成一段执
 
 1) **PTX form → IR op（映射层）**：用 `ptx_isa` JSON 描述
 - 由 PTX opcode / type 修饰 / operand 形态决定映射到哪个内部 IR opcode。
-- 典型文件：`assets/ptx2ir/demo_ptx64.json`。
+- 典型文件：`assets/ptx2ir/ptx64_ir_maps.json`。
 
 2) **IR op → micro-ops（语义层）**：用 `inst_desc` JSON 描述
 - 语义层定义一条 IR 指令如何被展开为若干条 micro-op，并由基础执行单元执行。
-- 典型文件：`assets/ir2uop/demo_desc.json`。
+- 典型文件：`assets/ir2uop/ir_uop_maps.json`。
 
 这种拆分的价值是：
 - **扩 ISA 覆盖更像“加数据 + 补语义库”**：新增 PTX form 通常先改 JSON；只有当出现新的 IR op 或新的 micro-op 需求时才需要动 C++。
@@ -66,7 +66,7 @@ ProtoGPU 不只做“指令正确执行”，还希望在工程层面把“不�
 - MemoryModel（No-cache 基线，但保留替换出口）
 
 仓库自带一个演示配置：
-- `assets/sim_configs/demo_modular_selectors.json`
+- `assets/sim_configs/sim_modular_selectors_config.json`
 
 它会选择：
 - `cta_scheduler=sm_round_robin`
@@ -87,7 +87,7 @@ ProtoGPU 不只做“指令正确执行”，还希望在工程层面把“不�
   - `.address_size 64`
   参见：`cuda/demo/README.md`。
 
-- 用户文档中也多次以 `assets/ptx2ir/demo_ptx64.json` 作为默认 PTX ISA map。
+- 用户文档中也多次以 `assets/ptx2ir/ptx64_ir_maps.json` 作为默认 PTX ISA map。
 
 这里强调的是 **功能级（functional）正确语义**：
 - 支持 SIMT 语义：warp mask、predication、分歧与 reconvergence、barrier/atomic/fence 的功能正确规则（非周期精确）。
@@ -138,10 +138,10 @@ ProtoGPU 的一个很实用的能力是：通过 CUDA Runtime shim，把宿主�
 
 通常按“从数据到语义”的顺序：
 
-1) 在 `ptx_isa`（例如 `assets/ptx2ir/demo_ptx64.json`）里补一条或多条映射 entry
+1) 在 `ptx_isa`（例如 `assets/ptx2ir/ptx64_ir_maps.json`）里补一条或多条映射 entry
 - 把目标 PTX form（`ptx_opcode + type_mod + operand_kinds`）映射到某个 `ir_op`。
 
-2) 在 `inst_desc`（例如 `assets/ir2uop/demo_desc.json`）里为对应 `ir_op` 补齐语义
+2) 在 `inst_desc`（例如 `assets/ir2uop/ir_uop_maps.json`）里为对应 `ir_op` 补齐语义
 - 定义要展开成哪些 micro-ops。
 
 3) 如果出现了新的 micro-op 能力需求

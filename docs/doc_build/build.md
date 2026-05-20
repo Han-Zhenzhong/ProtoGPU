@@ -75,9 +75,9 @@ cmake --build build -j
 `gpu-sim-cli` defaults to repo-relative inputs:
 
 - PTX: `assets/demo_ptx/demo_kernel.ptx`
-- PTX ISA map: `assets/ptx2ir/demo_ptx64.json`
-- Instruction descriptor: `assets/ir2uop/demo_desc.json`
-- Config: `assets/sim_configs/demo_config.json`
+- PTX ISA map: `assets/ptx2ir/ptx64_ir_maps.json`
+- Instruction descriptor: `assets/ir2uop/ir_uop_maps.json`
+- Config: `assets/sim_configs/sim_simple_config.json`
 
 So it’s recommended to run from the **repo root**, or pass full paths via `--ptx/--ptx-isa/--inst-desc/--config`.
 
@@ -108,9 +108,9 @@ You can also specify output paths:
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/sim_configs/demo_config.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --trace out/trace.jsonl \
   --stats out/stats.json
 ```
@@ -159,13 +159,13 @@ Enable it via the config `sim` section:
 
 A parallel example config is provided:
 
-- `assets/sim_configs/demo_parallel_config.json`
+- `assets/sim_configs/sim_parallel_config.json`
 
 Example run (from repo root):
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/sim_configs/demo_parallel_config.json \
+  --config assets/sim_configs/sim_parallel_config.json \
   --workload assets/workloads/smoke_single_stream.json \
   --trace out/parallel.trace.jsonl \
   --stats out/parallel.stats.json
@@ -196,7 +196,7 @@ The preferred style is:
 
 A demo config is provided:
 
-- `assets/sim_configs/demo_modular_selectors.json`
+- `assets/sim_configs/sim_modular_selectors_config.json`
   - enables 2-SM parallel
   - `cta_scheduler=sm_round_robin`
   - `warp_scheduler=round_robin_interleave_step`
@@ -207,10 +207,10 @@ A demo config is provided:
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/sim_configs/demo_modular_selectors.json \
+  --config assets/sim_configs/sim_modular_selectors_config.json \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/ir2uop/demo_desc.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.json \
   --grid 4,1,1 \
   --block 32,1,1 \
   --trace out/modsel.trace.jsonl \
@@ -266,9 +266,9 @@ Example run
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_divergence.ptx \
-  --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/sim_configs/demo_config.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --block 2,1,1 \
   --trace out/diverge.trace.jsonl \
   --stats out/diverge.stats.json
@@ -314,7 +314,7 @@ Two minimal smoke workloads are included:
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/sim_configs/demo_config.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --workload assets/workloads/smoke_single_stream.json \
   --trace out/workload.trace.jsonl \
   --stats out/workload.stats.json

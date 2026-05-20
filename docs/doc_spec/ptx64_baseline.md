@@ -111,7 +111,7 @@ ProtoGPU 将“PTX 指令形态”与“IR 语义（inst_desc）”解耦：
 
 对应资产：
 - demo PTX：`assets/demo_ptx/demo_kernel.ptx`
-- demo PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
+- demo PTX ISA map：`assets/ptx2ir/ptx64_ir_maps.json`
 
 ---
 
@@ -161,8 +161,8 @@ M4：最小分支
 
 ### 资产落点（当前默认）
 
-- PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
-- inst_desc：`assets/ir2uop/demo_desc.json`
+- PTX ISA map：`assets/ptx2ir/ptx64_ir_maps.json`
+- inst_desc：`assets/ir2uop/ir_uop_maps.json`
 
 ### 回归入口（必须存在）
 

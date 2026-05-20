@@ -90,11 +90,11 @@ fi
 
 PTX="assets/demo_ptx/demo_kernel.ptx"
 PTX_DIVERGE="assets/demo_ptx/demo_divergence.ptx"
-PTX_ISA="assets/ptx2ir/demo_ptx64.json"
-INST_DESC="assets/ir2uop/demo_desc.json"
-CONFIG_JSON="assets/sim_configs/demo_config.json"
-PAR_CONFIG_JSON="assets/sim_configs/demo_parallel_config.json"
-MODSEL_CONFIG_JSON="assets/sim_configs/demo_modular_selectors.json"
+PTX_ISA="assets/ptx2ir/ptx64_ir_maps.json"
+INST_DESC="assets/ir2uop/ir_uop_maps.json"
+CONFIG_JSON="assets/sim_configs/sim_simple_config.json"
+PAR_CONFIG_JSON="assets/sim_configs/sim_parallel_config.json"
+MODSEL_CONFIG_JSON="assets/sim_configs/sim_modular_selectors_config.json"
 
 section "GPU Sim CLI Integration Tests"
 

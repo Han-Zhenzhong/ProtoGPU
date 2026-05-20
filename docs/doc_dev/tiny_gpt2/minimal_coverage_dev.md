@@ -28,8 +28,8 @@
 
 ### 1.1 资产：补齐 `ptx_isa` 与 `inst_desc`
 改动文件：
-- `assets/ptx2ir/demo_ptx64.json`
-- `assets/ir2uop/demo_desc.json`
+- `assets/ptx2ir/ptx64_ir_maps.json`
+- `assets/ir2uop/ir_uop_maps.json`
 
 新增 entry（最小集合）：
 - `ld.f32 (reg, addr) -> ir_op=ld`
@@ -102,8 +102,8 @@
 
 ### 2.1 资产：补 `add.u64` 与 `mul` forms
 改动文件：
-- `assets/ptx2ir/demo_ptx64.json`
-- `assets/ir2uop/demo_desc.json`
+- `assets/ptx2ir/ptx64_ir_maps.json`
+- `assets/ir2uop/ir_uop_maps.json`
 
 最小 forms：
 - `add.u64 (reg, reg, reg) -> ir_op=add`（uop 复用 `EXEC ADD`）

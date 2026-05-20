@@ -70,9 +70,9 @@ cmake --build build -j
 `gpu-sim-cli` 默认参数使用仓库内的相对路径资源：
 
 - PTX：`assets/demo_ptx/demo_kernel.ptx`
-- PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
-- 指令描述：`assets/ir2uop/demo_desc.json`
-- 配置：`assets/sim_configs/demo_config.json`
+- PTX ISA map：`assets/ptx2ir/ptx64_ir_maps.json`
+- 指令描述：`assets/ir2uop/ir_uop_maps.json`
+- 配置：`assets/sim_configs/sim_simple_config.json`
 
 因此建议在“仓库根目录”运行程序；或者显式传入 `--ptx/--ptx-isa/--inst-desc/--config` 的完整路径。
 
@@ -101,9 +101,9 @@ cmake --build build -j
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/sim_configs/demo_config.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --trace out/trace.jsonl \
   --stats out/stats.json
 ```
@@ -148,13 +148,13 @@ ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"
 - `sim.deterministic`：确定性回归模式（当前基线：为 true 时会禁用并行）
 
 仓库内提供了一个并行示例配置：
-- `assets/sim_configs/demo_parallel_config.json`
+- `assets/sim_configs/sim_parallel_config.json`
 
 运行示例（从仓库根目录）：
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/sim_configs/demo_parallel_config.json \
+  --config assets/sim_configs/sim_parallel_config.json \
   --workload assets/workloads/smoke_single_stream.json \
   --trace out/parallel.trace.jsonl \
   --stats out/parallel.stats.json
@@ -184,7 +184,7 @@ ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"
 - `arch.components`：组件选择覆盖（优先级高于 `sim.*` selectors）
 
 仓库内提供了一个演示配置：
-- `assets/sim_configs/demo_modular_selectors.json`
+- `assets/sim_configs/sim_modular_selectors_config.json`
   - 启用 2 个 SM 并行
   - `cta_scheduler=sm_round_robin`
   - `warp_scheduler=round_robin_interleave_step`
@@ -195,10 +195,10 @@ ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/sim_configs/demo_modular_selectors.json \
+  --config assets/sim_configs/sim_modular_selectors_config.json \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/ir2uop/demo_desc.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.json \
   --grid 4,1,1 \
   --block 32,1,1 \
   --trace out/modsel.trace.jsonl \
@@ -251,9 +251,9 @@ CLI 参数
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_divergence.ptx \
-  --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/sim_configs/demo_config.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --block 2,1,1 \
   --trace out/diverge.trace.jsonl \
   --stats out/diverge.stats.json
@@ -294,7 +294,7 @@ CLI 参数
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/sim_configs/demo_config.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --workload assets/workloads/smoke_single_stream.json \
   --trace out/workload.trace.jsonl \
   --stats out/workload.stats.json

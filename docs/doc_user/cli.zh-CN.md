@@ -20,18 +20,18 @@
 
 在仓库根目录运行时，默认使用：
 - PTX：`assets/demo_ptx/demo_kernel.ptx`
-- PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
-- 指令描述（inst_desc）：`assets/ir2uop/demo_desc.json`
-- 配置：`assets/sim_configs/demo_config.json`
+- PTX ISA map：`assets/ptx2ir/ptx64_ir_maps.json`
+- 指令描述（inst_desc）：`assets/ir2uop/ir_uop_maps.json`
+- 配置：`assets/sim_configs/sim_simple_config.json`
 
 ## 常规运行
 
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/sim_configs/demo_config.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --grid 1,1,1 \
   --block 32,1,1 \
   --trace out/trace.jsonl \
@@ -105,7 +105,7 @@ stats（`--stats`）
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/sim_configs/demo_config.json \
+  --config assets/sim_configs/sim_simple_config.json \
   --workload assets/workloads/smoke_single_stream.json \
   --trace out/workload.trace.jsonl \
   --stats out/workload.stats.json

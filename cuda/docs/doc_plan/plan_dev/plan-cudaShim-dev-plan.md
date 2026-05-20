@@ -71,9 +71,9 @@ Non-goals (MVP):
    - `EmbeddedAssetProvider`: returns embedded strings.
 2) Add embedded assets generation:
    - CMake generates `src/cudart_shim/assets_embedded.cpp` from:
-     - `assets/sim_configs/demo_config.json`
-   - `assets/ptx2ir/demo_ptx64.json` (or the correct default)
-     - `assets/ir2uop/demo_desc.json` (or the correct default)
+     - `assets/sim_configs/sim_simple_config.json`
+   - `assets/ptx2ir/ptx64_ir_maps.json` (or the correct default)
+     - `assets/ir2uop/ir_uop_maps.json` (or the correct default)
 3) Implement `runtime_context.{h,cpp}`:
    - loads config JSON (env/embedded)
    - constructs `gpusim::Runtime(AppConfig)`

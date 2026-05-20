@@ -25,8 +25,8 @@ Sync user/dev docs with finalized behavior, inline-asm workflow, deterministic p
 **Relevant files**
 - [cuda/docs/doc_design/warp-reduce-add-logical-design.md](cuda/docs/doc_design/warp-reduce-add-logical-design.md) - design baseline and acceptance expectations.
 - [cuda/docs/doc_spec/inst_warp_reduce_add.md](cuda/docs/doc_spec/inst_warp_reduce_add.md) - semantic source-of-truth.
-- [assets/ptx2ir/demo_ptx64.json](assets/ptx2ir/demo_ptx64.json) - PTX opcode to IR mapping.
-- [assets/ir2uop/demo_desc.json](assets/ir2uop/demo_desc.json) - descriptor and EXEC uop token wiring.
+- [assets/ptx2ir/ptx64_ir_maps.json](assets/ptx2ir/ptx64_ir_maps.json) - PTX opcode to IR mapping.
+- [assets/ir2uop/ir_uop_maps.json](assets/ir2uop/ir_uop_maps.json) - descriptor and EXEC uop token wiring.
 - [include/gpusim/contracts.h](include/gpusim/contracts.h) - MicroOpOp enum extension.
 - [src/instruction/descriptor_registry.cpp](src/instruction/descriptor_registry.cpp) - token parser and loader validation behavior.
 - [src/units/exec_core.cpp](src/units/exec_core.cpp) - warp_reduce_add execution logic.

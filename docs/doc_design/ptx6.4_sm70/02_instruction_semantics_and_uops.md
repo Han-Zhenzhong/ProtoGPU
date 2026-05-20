@@ -55,7 +55,7 @@ lookup/expand 阶段
 ## 6. Tier-0 form 与资产落点（默认）
 
 默认资产文件
-- PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
-- inst_desc：`assets/ir2uop/demo_desc.json`
+- PTX ISA map：`assets/ptx2ir/ptx64_ir_maps.json`
+- inst_desc：`assets/ir2uop/ir_uop_maps.json`
 
 Tier-0/M1–M4 的 form 列表以 ../../doc_spec/ptx64_baseline.md 为准；每次扩展以该列表为唯一真源。
