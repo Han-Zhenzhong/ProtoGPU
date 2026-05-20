@@ -37,7 +37,7 @@ Notes:
 ## 2) Embedded assets generation
 
 The shim embeds 3 JSON assets by default:
-- `assets/configs/demo_config.json`
+- `assets/sim_configs/demo_config.json`
 - `assets/ptx2ir/demo_ptx64.json`
 - `assets/ir2uop/demo_desc.json`
 

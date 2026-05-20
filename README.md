@@ -210,7 +210,7 @@ More details: `cuda/docs/doc_build/cuda-shim-build.md`, `docs/doc_user/scripts.m
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/configs/demo_config.json \
+  --config assets/sim_configs/demo_config.json \
   --grid 1,1,1 \
   --block 32,1,1 \
   --trace out/trace.jsonl \
@@ -248,7 +248,7 @@ export GPUSIM_CUDART_SHIM_LOG=1
 You can also override the default embedded assets:
 
 ```bash
-export GPUSIM_CONFIG=$PWD/assets/configs/demo_config.json
+export GPUSIM_CONFIG=$PWD/assets/sim_configs/demo_config.json
 export GPUSIM_PTX_ISA=$PWD/assets/ptx2ir/demo_ptx64.json
 export GPUSIM_INST_DESC=$PWD/assets/ir2uop/demo_desc.json
 ```

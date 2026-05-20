@@ -104,7 +104,7 @@
 ## 5. 示例：用 demo 配置跑一遍（并验证选择生效）
 
 仓库内置演示配置：
-- `assets/configs/demo_modular_selectors.json`
+- `assets/sim_configs/demo_modular_selectors.json`
 
 它做了什么
 - 开启 2 SM 并行执行（见 06.02 并行执行文档）
@@ -117,7 +117,7 @@
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/configs/demo_modular_selectors.json \
+  --config assets/sim_configs/demo_modular_selectors.json \
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/ir2uop/demo_desc.json \

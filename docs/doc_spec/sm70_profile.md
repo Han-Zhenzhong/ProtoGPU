@@ -15,7 +15,7 @@
 |---|---:|---|
 | 架构基线 | `sm_70` | demo PTX `.target sm_70`（见 `assets/demo_ptx/*.ptx`） |
 | PTX address size | 64-bit | demo PTX `.address_size 64`（见 `assets/demo_ptx/*.ptx`） |
-| warp size | 32 | `SimConfig.warp_size` 默认 32（见 `include/gpusim/simt.h`）；demo config 也为 32（见 `assets/configs/demo_config.json`） |
+| warp size | 32 | `SimConfig.warp_size` 默认 32（见 `include/gpusim/simt.h`）；demo config 也为 32（见 `assets/sim_configs/demo_config.json`） |
 | 并行模式 | 每 SM 一个宿主线程（可选） | `SimtExecutor` 根据 `sim.parallel/sm_count/deterministic` 决定是否并行（见 `src/simt/simt.cpp`） |
 | 内存模型选择器 | `no_cache_addrspace`（唯一实现） | selector 校验只接受该值（见 `src/simt/simt.cpp`，以及 `include/gpusim/simt.h` 默认值） |
 

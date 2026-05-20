@@ -66,7 +66,7 @@ ProtoGPU 不只做“指令正确执行”，还希望在工程层面把“不�
 - MemoryModel（No-cache 基线，但保留替换出口）
 
 仓库自带一个演示配置：
-- `assets/configs/demo_modular_selectors.json`
+- `assets/sim_configs/demo_modular_selectors.json`
 
 它会选择：
 - `cta_scheduler=sm_round_robin`

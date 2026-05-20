@@ -213,7 +213,7 @@ It’s recommended to run from the **repo root** (paths below match this assumpt
   --ptx cuda/demo/demo.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/configs/demo_config.json \
+  --config assets/sim_configs/demo_config.json \
   --entry add_kernel \
   --grid 2,1,1 \
   --block 128,1,1 \
@@ -234,7 +234,7 @@ To make `add_kernel` actually execute, use **workload mode** to allocate device 
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/configs/demo_config.json \
+  --config assets/sim_configs/demo_config.json \
   --workload cuda/demo/add_kernel_workload.json \
   --trace out/demo.trace.jsonl \
   --stats out/demo.stats.json

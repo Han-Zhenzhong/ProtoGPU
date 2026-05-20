@@ -58,7 +58,7 @@ fi
 
 if [[ $need_build -eq 0 ]]; then
   ASSET_DEPENDS=(
-    "$REPO_ROOT/assets/configs/demo_config.json"
+    "$REPO_ROOT/assets/sim_configs/demo_config.json"
     "$REPO_ROOT/assets/ptx2ir/demo_ptx64.json"
     "$REPO_ROOT/assets/ir2uop/demo_desc.json"
     "$REPO_ROOT/cmake/generate_cudart_shim_assets.cmake"

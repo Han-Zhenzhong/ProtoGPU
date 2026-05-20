@@ -25,7 +25,7 @@ When running from the repo root, the defaults are:
 - PTX: `assets/demo_ptx/demo_kernel.ptx`
 - PTX ISA map: `assets/ptx2ir/demo_ptx64.json`
 - Instruction descriptor (inst_desc): `assets/ir2uop/demo_desc.json`
-- Config: `assets/configs/demo_config.json`
+- Config: `assets/sim_configs/demo_config.json`
 
 ## Typical run
 
@@ -34,7 +34,7 @@ When running from the repo root, the defaults are:
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/configs/demo_config.json \
+  --config assets/sim_configs/demo_config.json \
   --grid 1,1,1 \
   --block 32,1,1 \
   --trace out/trace.jsonl \
@@ -117,7 +117,7 @@ Example
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/configs/demo_config.json \
+  --config assets/sim_configs/demo_config.json \
   --workload assets/workloads/smoke_single_stream.json \
   --trace out/workload.trace.jsonl \
   --stats out/workload.stats.json

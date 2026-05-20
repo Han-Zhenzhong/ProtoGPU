@@ -91,7 +91,7 @@ Env vars:
 Example:
 
 ```bash
-export GPUSIM_CONFIG=$PWD/assets/configs/demo_config.json
+export GPUSIM_CONFIG=$PWD/assets/sim_configs/demo_config.json
 export GPUSIM_PTX_ISA=$PWD/assets/ptx2ir/demo_ptx64.json
 export GPUSIM_INST_DESC=$PWD/assets/ir2uop/demo_desc.json
 export GPUSIM_TRACE=$PWD/out/shim.trace.jsonl

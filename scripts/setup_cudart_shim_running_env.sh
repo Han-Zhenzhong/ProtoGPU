@@ -134,8 +134,8 @@ fi
 
 # Optional: point the shim at the repo demo assets if they exist and callers
 # haven't already overridden them.
-if [[ -z "${GPUSIM_CONFIG:-}" && -f "$_GPUSIM_REPO_ROOT/assets/configs/demo_config.json" ]]; then
-	_gpusim_set "GPUSIM_CONFIG" "$_GPUSIM_REPO_ROOT/assets/configs/demo_config.json"
+if [[ -z "${GPUSIM_CONFIG:-}" && -f "$_GPUSIM_REPO_ROOT/assets/sim_configs/demo_config.json" ]]; then
+	_gpusim_set "GPUSIM_CONFIG" "$_GPUSIM_REPO_ROOT/assets/sim_configs/demo_config.json"
 fi
 if [[ -z "${GPUSIM_PTX_ISA:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ptx2ir/demo_ptx64.json" ]]; then
 	_gpusim_set "GPUSIM_PTX_ISA" "$_GPUSIM_REPO_ROOT/assets/ptx2ir/demo_ptx64.json"

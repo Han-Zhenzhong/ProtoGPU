@@ -16,7 +16,7 @@ struct Args final {
   std::string ptx = "assets/demo_ptx/demo_kernel.ptx";
   std::string ptx_isa = "assets/ptx2ir/demo_ptx64.json";
   std::string inst_desc = "assets/ir2uop/demo_desc.json";
-  std::string config = "assets/configs/demo_config.json";
+  std::string config = "assets/sim_configs/demo_config.json";
   std::string trace_out = "out/trace.jsonl";
   std::string stats_out = "out/stats.json";
   bool io_demo = false;

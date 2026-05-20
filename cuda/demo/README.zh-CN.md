@@ -215,7 +215,7 @@ export GPUSIM_CUDART_SHIM_PTX_OVERRIDE="$PWD/cuda/demo/warp_reduce_add_demo.ptx"
   --ptx cuda/demo/demo.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/ir2uop/demo_desc.json \
-  --config assets/configs/demo_config.json \
+  --config assets/sim_configs/demo_config.json \
   --entry add_kernel \
   --grid 2,1,1 \
   --block 128,1,1 \
@@ -237,7 +237,7 @@ export GPUSIM_CUDART_SHIM_PTX_OVERRIDE="$PWD/cuda/demo/warp_reduce_add_demo.ptx"
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/configs/demo_config.json \
+  --config assets/sim_configs/demo_config.json \
   --workload cuda/demo/add_kernel_workload.json \
   --trace out/demo.trace.jsonl \
   --stats out/demo.stats.json

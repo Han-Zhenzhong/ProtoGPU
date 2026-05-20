@@ -27,8 +27,8 @@
   - 当前实现（基线）：当为 `true` 时会禁用并行（等价于强制单线程路径），用于稳定回归与 golden traces。
 
 仓库内示例配置：
-- `assets/configs/demo_config.json`：默认（串行）
-- `assets/configs/demo_parallel_config.json`：示例（并行，`sm_count=2`）
+- `assets/sim_configs/demo_config.json`：默认（串行）
+- `assets/sim_configs/demo_parallel_config.json`：示例（并行，`sm_count=2`）
 
 ---
 
@@ -38,7 +38,7 @@
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/configs/demo_parallel_config.json \
+  --config assets/sim_configs/demo_parallel_config.json \
   --workload assets/workloads/smoke_single_stream.json \
   --trace out/parallel.trace.jsonl \
   --stats out/parallel.stats.json
@@ -50,7 +50,7 @@
 
 ```bash
 ./build/gpu-sim-cli \
-  --config assets/configs/demo_parallel_config.json \
+  --config assets/sim_configs/demo_parallel_config.json \
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --grid 4,1,1 \
   --block 32,1,1 \

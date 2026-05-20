@@ -77,7 +77,7 @@ bash scripts/run_unit_tests.sh build
 - smoke：运行 demo kernel（检查 trace/stats 产物存在且非空）
 - trace 元信息：检查 trace 包含一次性 `RUN_START`（用于观测 profile/components 组合）
 - io-demo：运行 `--io-demo`（检查 stdout 包含 `io-demo u32 result: 42`）
-- modular selectors：运行 `assets/configs/demo_modular_selectors.json` 并检查选择器字符串在 trace 中可观察
+- modular selectors：运行 `assets/sim_configs/demo_modular_selectors.json` 并检查选择器字符串在 trace 中可观察
 
 同时（若系统存在 `ctest`）也会运行：
 - `gpu-sim-tiny-gpt2-mincov-tests`（tiny GPT-2 最小覆盖回归）

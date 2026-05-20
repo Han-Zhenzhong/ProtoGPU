@@ -57,13 +57,13 @@ add_custom_command(
   COMMAND ${CMAKE_COMMAND} -E make_directory ${GPUSIM_CUDART_SHIM_GEN_DIR}
   COMMAND ${CMAKE_COMMAND}
           -DOUT=${GPUSIM_CUDART_SHIM_EMBED_CPP}
-          -DCONFIG_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/configs/demo_config.json
+          -DCONFIG_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/sim_configs/demo_config.json
           -DPTX_ISA_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/demo_ptx64.json
           -DINST_DESC_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/ir2uop/demo_desc.json
           -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_cudart_shim_assets.cmake
   DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_cudart_shim_assets.cmake
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/configs/demo_config.json
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/sim_configs/demo_config.json
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/demo_ptx64.json
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/ir2uop/demo_desc.json
   VERBATIM
@@ -271,7 +271,7 @@ if (BUILD_TESTING)
     NAME gpu-sim-workload-smoke-single-stream
     COMMAND ${CMAKE_COMMAND} -E chdir ${CMAKE_CURRENT_SOURCE_DIR}
             $<TARGET_FILE:gpu-sim-cli>
-            --config assets/configs/demo_config.json
+            --config assets/sim_configs/demo_config.json
             --workload assets/workloads/smoke_single_stream.json
             --trace out/workload_smoke_single_stream.trace.jsonl
             --stats out/workload_smoke_single_stream.stats.json
@@ -281,7 +281,7 @@ if (BUILD_TESTING)
     NAME gpu-sim-workload-smoke-two-stream-event
     COMMAND ${CMAKE_COMMAND} -E chdir ${CMAKE_CURRENT_SOURCE_DIR}
             $<TARGET_FILE:gpu-sim-cli>
-            --config assets/configs/demo_config.json
+            --config assets/sim_configs/demo_config.json
             --workload assets/workloads/smoke_two_stream_event.json
             --trace out/workload_smoke_two_stream_event.trace.jsonl
             --stats out/workload_smoke_two_stream_event.stats.json
