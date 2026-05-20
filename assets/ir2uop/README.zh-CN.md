@@ -1,4 +1,4 @@
-# assets/inst_desc/
+# assets/ir2uop/
 
 指令描述 JSON 数据集。
 

@@ -4,7 +4,7 @@
 
 ### Steps 6
 1. 冻结 IR→uops 执行契约：以 [include/gpusim/contracts.h](../../../../include/gpusim/contracts.h) 的 `MicroOp`/`MicroOpOp`/`Operand` 为唯一输入，明确 `exec_mask = warp.active & uop.guard` 为空时的 no-op 语义落在各 unit（Exec/Mem/Ctrl）。
-2. 规范 inst_desc 资产与 schema：围绕 [assets/inst_desc/](../../../../assets/inst_desc/) 与 [schemas/inst_desc.schema.json](../../../../schemas/inst_desc.schema.json) 明确必填字段、`type_mod` wildcard（空串）策略、以及 bring-up 期“严格/非严格”（未知字段是否允许）的决策点。
+2. 规范 inst_desc 资产与 schema：围绕 [assets/ir2uop/](../../../../assets/ir2uop/) 与 [schemas/inst_desc.schema.json](../../../../schemas/inst_desc.schema.json) 明确必填字段、`type_mod` wildcard（空串）策略、以及 bring-up 期“严格/非严格”（未知字段是否允许）的决策点。
 3. 落实加载期 fail-fast：以 [src/instruction/descriptor_registry.cpp](../../../../src/instruction/descriptor_registry.cpp) 的 `DescriptorRegistry::load_json_text()`、`parse_uop_kind()`、`parse_uop_op()` 为入口，确保未知 kind/op、缺字段在加载期直接失败，并把错误信息格式写进计划（便于定位到具体 desc/uop）。
 4. 锁定 lookup 匹配行为：以 [src/instruction/descriptor_registry.cpp](../../../../src/instruction/descriptor_registry.cpp) 的 `DescriptorRegistry::lookup(const InstRecord&)` 为中心，写清匹配键是 `opcode + (type_mod optional) + operand_kinds` 且顺序严格；同时把“是否要加 ambiguous 检测（>1 命中）”作为可选增强，并要求纳入 Tier‑0 期望。
 5. 明确 expand 的语义与边界：以 [src/instruction/expander.cpp](../../../../src/instruction/expander.cpp) 的 expand 逻辑为准，计划里固定 `attrs.type/space/flags` 的来源与默认行为，以及 `UopTemplate.in/out` 索引越界目前是静默忽略（是否要升级为 fail-fast/诊断作为可选增强）。

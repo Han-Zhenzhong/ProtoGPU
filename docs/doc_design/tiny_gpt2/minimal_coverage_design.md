@@ -82,7 +82,7 @@
   - `ld.f32 (reg, addr) -> ir_op=ld`
   - `st.f32 (addr, reg) -> ir_op=st`
   - `fma.f32 (reg, reg, reg, reg) -> ir_op=fma`
-- `assets/inst_desc/demo_desc.json`：新增
+- `assets/ir2uop/demo_desc.json`：新增
   - `ld.f32 (reg, addr)`: `MEM LD in:[1] out:[0]`
   - `st.f32 (addr, reg)`: `MEM ST in:[0,1] out:[]`
   - `fma.f32 (...)`: `EXEC FMA in:[1,2,3] out:[0]`
@@ -188,7 +188,7 @@
 
 ### 6.1 资产（data-driven）
 - `assets/ptx2ir/demo_ptx64.json`
-- `assets/inst_desc/demo_desc.json`
+- `assets/ir2uop/demo_desc.json`
 
 ### 6.2 Schema（如采用 required_flags）
 - `schemas/ptx_isa.schema.json`：为 entry 增加可选 `required_flags: string[]`。

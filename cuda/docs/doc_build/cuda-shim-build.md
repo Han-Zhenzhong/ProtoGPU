@@ -39,7 +39,7 @@ Notes:
 The shim embeds 3 JSON assets by default:
 - `assets/configs/demo_config.json`
 - `assets/ptx2ir/demo_ptx64.json`
-- `assets/inst_desc/demo_desc.json`
+- `assets/ir2uop/demo_desc.json`
 
 During build, CMake generates a C++ file:
 - `${build}/generated/cudart_shim/assets_embedded.cpp`

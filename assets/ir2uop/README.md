@@ -1,4 +1,4 @@
-# assets/inst_desc/
+# assets/ir2uop/
 
 > Chinese version: [README.zh-CN.md](README.zh-CN.md)
 

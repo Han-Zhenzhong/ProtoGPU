@@ -40,6 +40,6 @@
 - fail-fast：unknown form / unknown uop / divergence / 越界访存等必须返回可定位 Diagnostic，禁止 silent fallback。
 - 最小可回归：每新增一个 PTX form，必须同时补齐：
   1) `assets/ptx2ir/*.json` entry
-  2) `assets/inst_desc/*.json` 语义
+  2) `assets/ir2uop/*.json` 语义
   3) fixture PTX
   4) CTest（或纳入现有 Tier-0）

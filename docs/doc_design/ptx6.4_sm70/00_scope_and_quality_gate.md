@@ -22,7 +22,7 @@ Tier-0 的语义口径与 form 列表以 ../../doc_spec/ptx64_baseline.md 中 "t
 
 - 每个 Tier-0 form 必须具备：
    - `assets/ptx2ir/*.json` 可映射（PTX → IR InstRecord）
-  - `assets/inst_desc/*.json` 有语义（IR → uops）
+  - `assets/ir2uop/*.json` 有语义（IR → uops）
   - fixture PTX
   - 回归覆盖（Tier-0 CTest）
 
@@ -49,7 +49,7 @@ ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"
 1. 更新规格：
    - 更新 ../../doc_spec/ptx64_baseline.md（新增 form 或约束）或 ../../doc_spec/sm70_profile.md（新增可观察行为边界）。
 2. 更新资产：
-   - `assets/ptx2ir/*.json` 与 `assets/inst_desc/*.json`。
+   - `assets/ptx2ir/*.json` 与 `assets/ir2uop/*.json`。
 3. 更新实现：
    - Frontend / Instruction System / SIMT / Units / Memory 中的必要变更。
 4. 更新回归：

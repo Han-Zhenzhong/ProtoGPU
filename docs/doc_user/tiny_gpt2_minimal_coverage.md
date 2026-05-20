@@ -78,14 +78,14 @@ CTest 目标
 
 使用的默认资产（与 demo 对齐）
 - PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
-- inst_desc：`assets/inst_desc/demo_desc.json`
+- inst_desc：`assets/ir2uop/demo_desc.json`
 
 ---
 
 ## 常见失败原因（排错入口）
 
 - `E_DESC_MISS`：inst_desc 未匹配到
-  - 通常是 `assets/inst_desc/demo_desc.json` 的 `operand_kinds` 与实际解析不一致
+  - 通常是 `assets/ir2uop/demo_desc.json` 的 `operand_kinds` 与实际解析不一致
 - `DESC_AMBIGUOUS`：ptx_isa 有多个 entry 同时匹配
   - 调整 `assets/ptx2ir/demo_ptx64.json` 让匹配唯一
 - `E_DIVERGENCE_UNSUPPORTED`：分支出现 divergence（当前不支持 reconvergence）

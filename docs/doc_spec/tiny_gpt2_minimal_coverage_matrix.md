@@ -127,7 +127,7 @@ GPT-2 相关 kernel 几乎必然有：
 
 ### M1：跑通 `ld.global.f32` + `st.global.f32` + `fma.f32`
 - `assets/ptx2ir/demo_ptx64.json` 扩展：新增 `ld.f32 (reg, addr)`、`st.f32 (addr, reg)`、以及 `fma.f32 (reg,reg,reg,reg)`（或 `mul/add`）
-- `assets/inst_desc/demo_desc.json` 扩展：为上述 `ir_op/type_mod/operand_kinds` 增加 descriptor
+- `assets/ir2uop/demo_desc.json` 扩展：为上述 `ir_op/type_mod/operand_kinds` 增加 descriptor
 - 代码改动（必须）：
   - 扩展 `MicroOpOp`：至少加 `Mul`/`Fma`（如果选择 fma 路线）
   - `DescriptorRegistry` 的 uop op 字符串解析需支持新 op（并建议改成“未知 op 报错”而非默认 MOV）
@@ -169,7 +169,7 @@ GPT-2 相关 kernel 几乎必然有：
 
 > 这些片段用于把“矩阵”直接落到资产文件里：
 > - `assets/ptx2ir/demo_ptx64.json`
-> - `assets/inst_desc/demo_desc.json`
+> - `assets/ir2uop/demo_desc.json`
 >
 > 注意：在代码尚未支持 `MUL/FMA` 等 uop op 之前，把它们写进 `inst_desc` 可能会被当前解析逻辑错误地回退成 `MOV`；建议先改成“未知 op 直接报错”。
 

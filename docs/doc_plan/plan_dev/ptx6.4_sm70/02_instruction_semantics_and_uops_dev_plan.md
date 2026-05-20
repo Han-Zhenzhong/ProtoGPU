@@ -24,7 +24,7 @@
 ## 2) inst_desc 资产与 schema（bring-up 决策点）
 
 资产
-- IR → uops：`assets/inst_desc/*.json`
+- IR → uops：`assets/ir2uop/*.json`
 - schema：`schemas/inst_desc.schema.json`
 
 约束（计划内要明确并在 review 中检查）
@@ -119,7 +119,7 @@ predication → guard 注入
 
 每新增/修改一个可执行 form，默认要求形成“四件套”（与 Tier‑0 gate 对齐）
 1. `assets/ptx2ir/*.json`（PTX → IR InstRecord）
-2. `assets/inst_desc/*.json`（IR → uops InstDesc）
+2. `assets/ir2uop/*.json`（IR → uops InstDesc）
 3. `tests/fixtures/ptx/*.ptx`（锁定写法）
 4. 回归覆盖：优先纳入 Tier‑0（或明确记录例外与解除条件）
 

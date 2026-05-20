@@ -40,7 +40,7 @@ bring-up 冻结 matcher：
 
 每新增/修改一个可执行 PTX form，必须同时具备：
 1. `assets/ptx2ir/*.json` entry（PTX → IR InstRecord）
-2. `assets/inst_desc/*.json` entry（IR → uops 语义）
+2. `assets/ir2uop/*.json` entry（IR → uops 语义）
 3. PTX fixture：`tests/fixtures/ptx/*.ptx`
 4. 回归覆盖：优先并入 `gpu-sim-tiny-gpt2-mincov-tests`
 
@@ -83,7 +83,7 @@ bring-up 冻结 matcher：
 
 1. 先改 fixture：用你希望支持的 PTX 写法写出 `tests/fixtures/ptx/*.ptx`。
 2. 让 mapper 能命中：补齐/修改 `assets/ptx2ir/*.json`。
-3. 让 descriptor 能命中：补齐/修改 `assets/inst_desc/*.json`。
+3. 让 descriptor 能命中：补齐/修改 `assets/ir2uop/*.json`。
 4. 让执行通过：补齐 units（Exec/Mem/Control）与 SIMT 编排行为。
 5. 把 fixture 纳入 Tier‑0：优先并入 `gpu-sim-tiny-gpt2-mincov-tests`。
 

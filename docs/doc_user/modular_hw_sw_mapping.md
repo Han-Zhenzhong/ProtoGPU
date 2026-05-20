@@ -120,7 +120,7 @@
   --config assets/configs/demo_modular_selectors.json \
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/inst_desc/demo_desc.json \
+  --inst-desc assets/ir2uop/demo_desc.json \
   --grid 4,1,1 \
   --block 32,1,1 \
   --trace out/modsel.trace.jsonl \

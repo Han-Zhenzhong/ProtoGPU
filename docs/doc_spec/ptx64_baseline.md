@@ -2,7 +2,7 @@
 
 本文档定义 ProtoGPU 当前阶段的 **PTX 6.4 基线**：
 - 作为“完整仿真”对外口径的 PTX 输入约束
-- 作为 `assets/demo_ptx/*.ptx`、`assets/ptx2ir/*.json`、`assets/inst_desc/*.json` 的对齐依据
+- 作为 `assets/demo_ptx/*.ptx`、`assets/ptx2ir/*.json`、`assets/ir2uop/*.json` 的对齐依据
 - 作为后续扩展到 PTX 7.x/8.x 的兼容层边界（增量目标）
 
 > 说明：ProtoGPU 的前端当前以“tokenization + 映射”的方式处理 PTX；部分 header/directive 目前属于 **约定**（资产一致性），未必在代码里强制校验。
@@ -83,7 +83,7 @@
 
 ProtoGPU 将“PTX 指令形态”与“IR 语义（inst_desc）”解耦：
 - PTX → IR：由 `assets/ptx2ir/*.json`（schema：`schemas/ptx_isa.schema.json`）定义
-- IR → uops：由 `assets/inst_desc/*.json` 定义
+- IR → uops：由 `assets/ir2uop/*.json` 定义
 
 ### operand_kinds（当前实现子集）
 `ptx_isa` 的 `operand_kinds` 当前枚举为：
@@ -136,7 +136,7 @@ ProtoGPU 将“PTX 指令形态”与“IR 语义（inst_desc）”解耦：
 ### 必须支持的 PTX 形式（冻结接口）
 
 说明
-- 下表描述的是“PTX 可书写形态”；实际执行取决于 `assets/ptx2ir/*.json` 是否能把它映射到 IR op，以及 `assets/inst_desc/*.json` 是否提供语义（uops）。
+- 下表描述的是“PTX 可书写形态”；实际执行取决于 `assets/ptx2ir/*.json` 是否能把它映射到 IR op，以及 `assets/ir2uop/*.json` 是否提供语义（uops）。
 
 M1：FP32 数值闭环（load + fma + store）
 - `ld.param.u64 (reg, symbol)`
@@ -162,7 +162,7 @@ M4：最小分支
 ### 资产落点（当前默认）
 
 - PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
-- inst_desc：`assets/inst_desc/demo_desc.json`
+- inst_desc：`assets/ir2uop/demo_desc.json`
 
 ### 回归入口（必须存在）
 

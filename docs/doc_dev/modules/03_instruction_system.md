@@ -14,7 +14,7 @@
   - microop_expander
 
 数据目录约定
-- descriptors（运行输入）：`assets/inst_desc/` 或由 CLI 指定目录。
+- descriptors（运行输入）：`assets/ir2uop/` 或由 CLI 指定目录。
 - schema（仓库内固定）：`schemas/inst_desc.schema.json`。
 
 补充约定（两层配置，必选模式）

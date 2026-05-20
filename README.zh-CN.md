@@ -6,7 +6,7 @@
 
 - 指令集可配（data-driven ISA）
   - PTX 指令形态（`ptx_opcode/type_mod/operand_kinds`）到内部 IR op 的映射由 `--ptx-isa` JSON 驱动（示例：`assets/ptx2ir/demo_ptx64.json`）。
-  - IR op 的执行语义由 `--inst-desc` JSON 驱动（示例：`assets/inst_desc/demo_desc.json`），便于按“增量覆盖矩阵”持续扩展。
+  - IR op 的执行语义由 `--inst-desc` JSON 驱动（示例：`assets/ir2uop/demo_desc.json`），便于按“增量覆盖矩阵”持续扩展。
   - 入口文档：`docs/doc_user/cli.md`。
 
 - micro-op（微指令）组合执行

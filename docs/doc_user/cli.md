@@ -24,7 +24,7 @@ When running from the repo root, the defaults are:
 
 - PTX: `assets/demo_ptx/demo_kernel.ptx`
 - PTX ISA map: `assets/ptx2ir/demo_ptx64.json`
-- Instruction descriptor (inst_desc): `assets/inst_desc/demo_desc.json`
+- Instruction descriptor (inst_desc): `assets/ir2uop/demo_desc.json`
 - Config: `assets/configs/demo_config.json`
 
 ## Typical run
@@ -33,7 +33,7 @@ When running from the repo root, the defaults are:
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/inst_desc/demo_desc.json \
+  --inst-desc assets/ir2uop/demo_desc.json \
   --config assets/configs/demo_config.json \
   --grid 1,1,1 \
   --block 32,1,1 \

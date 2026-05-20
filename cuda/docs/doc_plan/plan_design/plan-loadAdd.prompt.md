@@ -6,7 +6,7 @@ Add a custom PTX opcode load_add.global.u32 with semantics dst = dst + mem[addr]
 1. Phase 1: Instruction contract and asset wiring
 2. Define v1 instruction contract in docs/spec notes: opcode load_add, required modifiers global.u32, operand form (reg, addr), deterministic lane semantics dst = old_dst + load32(addr), alignment/error behavior inherited from existing LD path. This phase blocks all later work.
 3. Add PTX ISA mapping entry to assets/ptx2ir/demo_ptx64.json: ptx_opcode=load_add, type_mod=u32, operand_kinds=[reg,addr], ir_op=load_add. Parallel: add schema/doc note if operand form text examples are documented elsewhere.
-4. Add descriptor entry in assets/inst_desc/demo_desc.json for opcode=load_add type_mod=u32 with a 2-uop sequence (MEM LD -> EXEC ADD) that references one temporary slot. This depends on Phase 2 descriptor/expander extension.
+4. Add descriptor entry in assets/ir2uop/demo_desc.json for opcode=load_add type_mod=u32 with a 2-uop sequence (MEM LD -> EXEC ADD) that references one temporary slot. This depends on Phase 2 descriptor/expander extension.
 5. Phase 2: Descriptor/expander temporary channel (no new uop op)
 6. Extend descriptor template model to express temporary operand references for uops (for example temp input/output index arrays or reserved negative operand indices), while keeping backward compatibility for existing descriptors. This is the main architectural change.
 7. Update descriptor parsing/validation in src/instruction/descriptor_registry.cpp and include/gpusim/instruction_desc.h so strict-key mode still behaves correctly and gives context-rich errors on malformed temp references.
@@ -28,7 +28,7 @@ Add a custom PTX opcode load_add.global.u32 with semantics dst = dst + mem[addr]
 
 **Relevant files**
 - /home/hanzz/ProtoGPU/assets/ptx2ir/demo_ptx64.json — add load_add PTX-to-IR mapping entry.
-- /home/hanzz/ProtoGPU/assets/inst_desc/demo_desc.json — add load_add descriptor sequence using temp channel.
+- /home/hanzz/ProtoGPU/assets/ir2uop/demo_desc.json — add load_add descriptor sequence using temp channel.
 - /home/hanzz/ProtoGPU/include/gpusim/contracts.h — extend operand representation if temp operand kind is introduced.
 - /home/hanzz/ProtoGPU/include/gpusim/instruction_desc.h — extend UopTemplate model for temp references.
 - /home/hanzz/ProtoGPU/src/instruction/descriptor_registry.cpp — parse/validate temp fields with strict-key compatibility.

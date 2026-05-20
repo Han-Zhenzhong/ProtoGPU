@@ -14,7 +14,7 @@ ProtoGPU 的执行链路并不是把每条 PTX 指令直接硬编码成一段执
 
 2) **IR op → micro-ops（语义层）**：用 `inst_desc` JSON 描述
 - 语义层定义一条 IR 指令如何被展开为若干条 micro-op，并由基础执行单元执行。
-- 典型文件：`assets/inst_desc/demo_desc.json`。
+- 典型文件：`assets/ir2uop/demo_desc.json`。
 
 这种拆分的价值是：
 - **扩 ISA 覆盖更像“加数据 + 补语义库”**：新增 PTX form 通常先改 JSON；只有当出现新的 IR op 或新的 micro-op 需求时才需要动 C++。
@@ -141,7 +141,7 @@ ProtoGPU 的一个很实用的能力是：通过 CUDA Runtime shim，把宿主�
 1) 在 `ptx_isa`（例如 `assets/ptx2ir/demo_ptx64.json`）里补一条或多条映射 entry
 - 把目标 PTX form（`ptx_opcode + type_mod + operand_kinds`）映射到某个 `ir_op`。
 
-2) 在 `inst_desc`（例如 `assets/inst_desc/demo_desc.json`）里为对应 `ir_op` 补齐语义
+2) 在 `inst_desc`（例如 `assets/ir2uop/demo_desc.json`）里为对应 `ir_op` 补齐语义
 - 定义要展开成哪些 micro-ops。
 
 3) 如果出现了新的 micro-op 能力需求

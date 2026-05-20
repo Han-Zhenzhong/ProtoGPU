@@ -71,7 +71,7 @@ cmake --build build -j
 
 - PTX：`assets/demo_ptx/demo_kernel.ptx`
 - PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
-- 指令描述：`assets/inst_desc/demo_desc.json`
+- 指令描述：`assets/ir2uop/demo_desc.json`
 - 配置：`assets/configs/demo_config.json`
 
 因此建议在“仓库根目录”运行程序；或者显式传入 `--ptx/--ptx-isa/--inst-desc/--config` 的完整路径。
@@ -102,7 +102,7 @@ cmake --build build -j
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/inst_desc/demo_desc.json \
+  --inst-desc assets/ir2uop/demo_desc.json \
   --config assets/configs/demo_config.json \
   --trace out/trace.jsonl \
   --stats out/stats.json
@@ -198,7 +198,7 @@ ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"
   --config assets/configs/demo_modular_selectors.json \
   --ptx assets/demo_ptx/demo_kernel.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/inst_desc/demo_desc.json \
+  --inst-desc assets/ir2uop/demo_desc.json \
   --grid 4,1,1 \
   --block 32,1,1 \
   --trace out/modsel.trace.jsonl \
@@ -252,7 +252,7 @@ CLI 参数
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_divergence.ptx \
   --ptx-isa assets/ptx2ir/demo_ptx64.json \
-  --inst-desc assets/inst_desc/demo_desc.json \
+  --inst-desc assets/ir2uop/demo_desc.json \
   --config assets/configs/demo_config.json \
   --block 2,1,1 \
   --trace out/diverge.trace.jsonl \

@@ -13,7 +13,7 @@
   - 产物：`InstRecord`（`include/gpusim/contracts.h`）
   - 关键约束：进入 descriptor lookup 前 `InstRecord.opcode` 已经是 IR opcode（而不是原始 PTX opcode）。
 
-- IR → uops：`assets/inst_desc/*.json`（实现：`src/instruction/descriptor_registry.cpp`）
+- IR → uops：`assets/ir2uop/*.json`（实现：`src/instruction/descriptor_registry.cpp`）
   - 产物：`InstDesc` + `UopTemplate`（`include/gpusim/instruction_desc.h`）
   - expand：`src/instruction/expander.cpp` 生成 `MicroOp`（`include/gpusim/contracts.h`）
 
@@ -155,7 +155,7 @@ uop 层
 ## 8) 扩展一个新语义（IR→uops）的最小步骤
 
 1. 先确保 mapper 能把 PTX form 映射到稳定的 IR opcode（`assets/ptx2ir/*.json`）。
-2. 在 `assets/inst_desc/*.json` 增加对应 `InstDesc`：
+2. 在 `assets/ir2uop/*.json` 增加对应 `InstDesc`：
    - `opcode/type_mod/operand_kinds` 与运行时的 `InstRecord` 严格一致
    - `uops` 的 `in/out` index 对齐 `InstRecord.operands` 顺序
 3. 若需要新的 `MicroOpOp`：

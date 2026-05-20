@@ -15,7 +15,7 @@
     "demo": {
       "ptx": "cuda/demo/demo.ptx",
       "ptx_isa": "assets/ptx2ir/demo_ptx64.json",
-      "inst_desc": "assets/inst_desc/demo_desc.json"
+      "inst_desc": "assets/ir2uop/demo_desc.json"
     }
   },
   "streams": {

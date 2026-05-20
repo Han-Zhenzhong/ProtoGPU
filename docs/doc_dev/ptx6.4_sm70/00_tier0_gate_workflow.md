@@ -11,7 +11,7 @@ Tier‑0 = tiny GPT‑2 bring-up（M1–M4）。它的核心不是“功能多�
 
 每新增/修改一个可执行 PTX form，必须同时具备：
 1. `assets/ptx2ir/*.json` entry（PTX → IR InstRecord）
-2. `assets/inst_desc/*.json` entry（IR → uops 语义）
+2. `assets/ir2uop/*.json` entry（IR → uops 语义）
 3. PTX fixture（`tests/fixtures/ptx/*.ptx`）
 4. 回归覆盖（推荐：并入 `gpu-sim-tiny-gpt2-mincov-tests`）
 
@@ -88,7 +88,7 @@ ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"
 
 1. 先改 fixture（写出你想支持的“PTX 写法”）。
 2. 让 mapper 能命中：补 `assets/ptx2ir/*.json`。
-3. 让 descriptor 能命中：补 `assets/inst_desc/*.json`。
+3. 让 descriptor 能命中：补 `assets/ir2uop/*.json`。
 4. 让执行通过：补 Units/Control/Mem。
 5. 把 fixture 纳入 Tier‑0 回归（或新增一个 CTest，并解释为什么不并入 Tier‑0）。
 

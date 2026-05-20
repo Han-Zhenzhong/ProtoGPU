@@ -102,7 +102,7 @@ Compatibility boundary:
 
 ## 5.2 Instruction descriptor asset
 
-File: `assets/inst_desc/demo_desc.json`
+File: `assets/ir2uop/demo_desc.json`
 
 Add descriptor entry for `warp_reduce_add` with:
 - Operand kinds: `[reg, reg]` (`dst, src`).

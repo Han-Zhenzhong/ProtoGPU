@@ -5,7 +5,7 @@
 ### Steps 5
 1. 选择计划落点与命名：新建 [docs/doc_plan/plan_dev/ptx6.4_sm70/00_tier0_gate_dev_plan.md](00_tier0_gate_dev_plan.md)，标题对齐 “00” Tier‑0 工作流编号。
 2. 写清 “单一真源 + 冻结接口”：在文档开头链接 [docs/doc_spec/ptx64_baseline.md](../../../doc_spec/ptx64_baseline.md) 的 M1–M4 forms 与约束，并声明 matcher 冻结为 `ptx_opcode + type_mod + operand_kinds`。
-3. 固化交付定义：把“四件套”写成强制门槛（`assets/ptx_isa`、`assets/inst_desc`、`tests/fixtures/ptx`、Tier‑0 回归），并给出“不能并入 Tier‑0 时的例外说明要求”。
+3. 固化交付定义：把“四件套”写成强制门槛（`assets/ptx_isa`、`assets/ir2uop`、`tests/fixtures/ptx`、Tier‑0 回归），并给出“不能并入 Tier‑0 时的例外说明要求”。
 4. 固化 fail-fast gate：逐条搬运 workflow 的检查清单到计划里，并标注常见落点（mapper/descriptor/exec/mem/control/simt）用于 code review 与回溯定位。
 5. 固化回归入口：在计划中把 `gpu-sim-tiny-gpt2-mincov-tests` 写成唯一 merge gate，并附上 `ctest --test-dir build -C Release -V -R "^gpu-sim-tiny-gpt2-mincov-tests$"` 命令与“失败时按改动点地图回溯”的规则。
 
