@@ -28,7 +28,7 @@
 
 ### 1.1 资产：补齐 `ptx_isa` 与 `inst_desc`
 改动文件：
-- `assets/ptx_isa/demo_ptx64.json`
+- `assets/ptx2ir/demo_ptx64.json`
 - `assets/inst_desc/demo_desc.json`
 
 新增 entry（最小集合）：
@@ -102,7 +102,7 @@
 
 ### 2.1 资产：补 `add.u64` 与 `mul` forms
 改动文件：
-- `assets/ptx_isa/demo_ptx64.json`
+- `assets/ptx2ir/demo_ptx64.json`
 - `assets/inst_desc/demo_desc.json`
 
 最小 forms：

@@ -75,7 +75,7 @@ cmake --build build -j
 `gpu-sim-cli` defaults to repo-relative inputs:
 
 - PTX: `assets/demo_ptx/demo_kernel.ptx`
-- PTX ISA map: `assets/ptx_isa/demo_ptx64.json`
+- PTX ISA map: `assets/ptx2ir/demo_ptx64.json`
 - Instruction descriptor: `assets/inst_desc/demo_desc.json`
 - Config: `assets/configs/demo_config.json`
 
@@ -108,7 +108,7 @@ You can also specify output paths:
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx_isa/demo_ptx64.json \
+  --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
   --trace out/trace.jsonl \
@@ -209,7 +209,7 @@ A demo config is provided:
 ./build/gpu-sim-cli \
   --config assets/configs/demo_modular_selectors.json \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx_isa/demo_ptx64.json \
+  --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --grid 4,1,1 \
   --block 32,1,1 \
@@ -266,7 +266,7 @@ Example run
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_divergence.ptx \
-  --ptx-isa assets/ptx_isa/demo_ptx64.json \
+  --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
   --block 2,1,1 \

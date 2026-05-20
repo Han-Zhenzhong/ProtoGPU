@@ -211,7 +211,7 @@ It’s recommended to run from the **repo root** (paths below match this assumpt
 ```bash
 ./build/gpu-sim-cli \
   --ptx cuda/demo/demo.ptx \
-  --ptx-isa assets/ptx_isa/demo_ptx64.json \
+  --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
   --entry add_kernel \

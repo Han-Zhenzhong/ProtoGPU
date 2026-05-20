@@ -58,13 +58,13 @@ add_custom_command(
   COMMAND ${CMAKE_COMMAND}
           -DOUT=${GPUSIM_CUDART_SHIM_EMBED_CPP}
           -DCONFIG_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/configs/demo_config.json
-          -DPTX_ISA_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx_isa/demo_ptx64.json
+          -DPTX_ISA_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/demo_ptx64.json
           -DINST_DESC_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/inst_desc/demo_desc.json
           -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_cudart_shim_assets.cmake
   DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_cudart_shim_assets.cmake
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/configs/demo_config.json
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx_isa/demo_ptx64.json
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/demo_ptx64.json
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/inst_desc/demo_desc.json
   VERBATIM
 )

@@ -160,5 +160,5 @@
 
 当需要扩展到其它 `sm_xx` 时，建议按以下顺序承载差异：
 1. 新增/扩展 profile 表（本文档）列出差异项（warp_size/地址宽度/新增 builtin/内存模型选择器等）
-2. 通过独立的 `assets/ptx_isa/*.json` 与指令可用性矩阵承载“指令形态差异”
+2. 通过独立的 `assets/ptx2ir/*.json` 与指令可用性矩阵承载“指令形态差异”
 3. 仅在必要时引入 Parser/Binder 的 feature flags；避免在执行器写大量版本分支

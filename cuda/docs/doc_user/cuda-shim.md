@@ -92,7 +92,7 @@ Example:
 
 ```bash
 export GPUSIM_CONFIG=$PWD/assets/configs/demo_config.json
-export GPUSIM_PTX_ISA=$PWD/assets/ptx_isa/demo_ptx64.json
+export GPUSIM_PTX_ISA=$PWD/assets/ptx2ir/demo_ptx64.json
 export GPUSIM_INST_DESC=$PWD/assets/inst_desc/demo_desc.json
 export GPUSIM_TRACE=$PWD/out/shim.trace.jsonl
 export GPUSIM_STATS=$PWD/out/shim.stats.json

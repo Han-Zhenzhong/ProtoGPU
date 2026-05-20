@@ -92,7 +92,7 @@ Not required for v1 acceptance.
 
 ## 5.1 PTX ISA mapping asset
 
-File: `assets/ptx_isa/demo_ptx64.json`
+File: `assets/ptx2ir/demo_ptx64.json`
 
 Add opcode mapping so frontend parser can emit IR opcode `warp_reduce_add`.
 

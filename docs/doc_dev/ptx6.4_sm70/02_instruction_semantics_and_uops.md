@@ -9,7 +9,7 @@
 
 ## 1) 两层资产分离在代码里的落点
 
-- PTX → IR：`assets/ptx_isa/*.json`（实现：`src/instruction/ptx_isa.cpp`）
+- PTX → IR：`assets/ptx2ir/*.json`（实现：`src/instruction/ptx_isa.cpp`）
   - 产物：`InstRecord`（`include/gpusim/contracts.h`）
   - 关键约束：进入 descriptor lookup 前 `InstRecord.opcode` 已经是 IR opcode（而不是原始 PTX opcode）。
 
@@ -154,7 +154,7 @@ uop 层
 
 ## 8) 扩展一个新语义（IR→uops）的最小步骤
 
-1. 先确保 mapper 能把 PTX form 映射到稳定的 IR opcode（`assets/ptx_isa/*.json`）。
+1. 先确保 mapper 能把 PTX form 映射到稳定的 IR opcode（`assets/ptx2ir/*.json`）。
 2. 在 `assets/inst_desc/*.json` 增加对应 `InstDesc`：
    - `opcode/type_mod/operand_kinds` 与运行时的 `InstRecord` 严格一致
    - `uops` 的 `in/out` index 对齐 `InstRecord.operands` 顺序

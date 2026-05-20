@@ -24,7 +24,7 @@ Add a new warp-level collective instruction `warp_reduce_add dst, src` with broa
 4. Final gate: Step 13 depends on Steps 8-12.
 
 **Relevant files**
-- `/home/hanzz/ProtoGPU/assets/ptx_isa/demo_ptx64.json` - add PTX opcode to IR opcode mapping for `warp_reduce_add`.
+- `/home/hanzz/ProtoGPU/assets/ptx2ir/demo_ptx64.json` - add PTX opcode to IR opcode mapping for `warp_reduce_add`.
 - `/home/hanzz/ProtoGPU/assets/inst_desc/demo_desc.json` - add descriptor entry and EXEC uop mapping to new op string.
 - `/home/hanzz/ProtoGPU/include/gpusim/contracts.h` - extend `MicroOpOp` enum (and related contract types if needed).
 - `/home/hanzz/ProtoGPU/src/instruction/descriptor_registry.cpp` - extend `parse_uop_op` mapping and preserve fail-fast behavior.

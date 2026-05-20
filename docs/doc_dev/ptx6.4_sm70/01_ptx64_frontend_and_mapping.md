@@ -123,7 +123,7 @@
 ## 4) 新增/修改一个 PTX form 的推荐流程
 
 1. 先写 fixture（你想支持的 PTX 写法）。
-2. 补 `assets/ptx_isa/*.json`：
+2. 补 `assets/ptx2ir/*.json`：
    - `ptx_opcode/type_mod/operand_kinds/ir_op`
    - 确保 `operand_kinds` 的顺序与 PTX 操作数顺序一致。
 3. 跑 Tier‑0 回归：`gpu-sim-tiny-gpt2-mincov-tests`。

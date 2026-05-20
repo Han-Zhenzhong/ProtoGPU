@@ -77,7 +77,7 @@ CTest 目标
 - 断言：loop 运行 3 次，最后写回 `3`。
 
 使用的默认资产（与 demo 对齐）
-- PTX ISA map：`assets/ptx_isa/demo_ptx64.json`
+- PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
 - inst_desc：`assets/inst_desc/demo_desc.json`
 
 ---
@@ -87,7 +87,7 @@ CTest 目标
 - `E_DESC_MISS`：inst_desc 未匹配到
   - 通常是 `assets/inst_desc/demo_desc.json` 的 `operand_kinds` 与实际解析不一致
 - `DESC_AMBIGUOUS`：ptx_isa 有多个 entry 同时匹配
-  - 调整 `assets/ptx_isa/demo_ptx64.json` 让匹配唯一
+  - 调整 `assets/ptx2ir/demo_ptx64.json` 让匹配唯一
 - `E_DIVERGENCE_UNSUPPORTED`：分支出现 divergence（当前不支持 reconvergence）
   - 先把测试保持在 warp_size=1 或保证 predication 在全 warp 上一致
 

@@ -78,7 +78,7 @@
 ### M1：`ld/st.global.f32` + `fma.f32` 闭环
 
 #### M1.1 映射与 descriptor 资产
-- `assets/ptx_isa/demo_ptx64.json`：新增
+- `assets/ptx2ir/demo_ptx64.json`：新增
   - `ld.f32 (reg, addr) -> ir_op=ld`
   - `st.f32 (addr, reg) -> ir_op=st`
   - `fma.f32 (reg, reg, reg, reg) -> ir_op=fma`
@@ -187,7 +187,7 @@
 ## 6. 需要修改/新增的文件清单（设计级）
 
 ### 6.1 资产（data-driven）
-- `assets/ptx_isa/demo_ptx64.json`
+- `assets/ptx2ir/demo_ptx64.json`
 - `assets/inst_desc/demo_desc.json`
 
 ### 6.2 Schema（如采用 required_flags）

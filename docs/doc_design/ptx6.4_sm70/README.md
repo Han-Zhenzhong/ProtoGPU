@@ -43,7 +43,7 @@ It is not a replacement for the repo-wide module design docs; it *narrows the ex
 - Frozen match key: `ptx_opcode + type_mod + operand_kinds`; during bring-up, `space/flags` do not participate in matching.
 - Fail-fast: unknown form / unknown µop / divergence / out-of-bounds memory access must return a locatable Diagnostic; silent fallback is forbidden.
 - Minimum regressive coverage: each new PTX form must include:
-  1) an `assets/ptx_isa/*.json` entry
+  1) an `assets/ptx2ir/*.json` entry
   2) semantics in `assets/inst_desc/*.json`
   3) a fixture PTX
   4) a CTest (or inclusion into existing Tier‑0)

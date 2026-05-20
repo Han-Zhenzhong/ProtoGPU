@@ -45,7 +45,7 @@
 
 1. 先写 fixture（锁定 PTX 写法）。
 2. 让 Parser/Binder 能通过并产生预期 tokens。
-3. 补 `assets/ptx_isa/*.json` entry，让 mapper 命中且无歧义。
+3. 补 `assets/ptx2ir/*.json` entry，让 mapper 命中且无歧义。
 4. 把 fixture 纳入 Tier‑0（或解释例外）。
 
 验收

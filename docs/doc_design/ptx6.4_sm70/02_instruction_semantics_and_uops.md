@@ -4,7 +4,7 @@
 
 ## 1. 两层资产分离（必须）
 
-- PTX → IR：`assets/ptx_isa/*.json`
+- PTX → IR：`assets/ptx2ir/*.json`
 - IR → uops：`assets/inst_desc/*.json`
 
 冻结原因
@@ -55,7 +55,7 @@ lookup/expand 阶段
 ## 6. Tier-0 form 与资产落点（默认）
 
 默认资产文件
-- PTX ISA map：`assets/ptx_isa/demo_ptx64.json`
+- PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
 - inst_desc：`assets/inst_desc/demo_desc.json`
 
 Tier-0/M1–M4 的 form 列表以 ../../doc_spec/ptx64_baseline.md 为准；每次扩展以该列表为唯一真源。

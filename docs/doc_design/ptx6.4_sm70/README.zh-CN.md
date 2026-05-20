@@ -39,7 +39,7 @@
 - 匹配键冻结：`ptx_opcode + type_mod + operand_kinds`；bring-up 阶段 `space/flags` 不参与匹配。
 - fail-fast：unknown form / unknown uop / divergence / 越界访存等必须返回可定位 Diagnostic，禁止 silent fallback。
 - 最小可回归：每新增一个 PTX form，必须同时补齐：
-  1) `assets/ptx_isa/*.json` entry
+  1) `assets/ptx2ir/*.json` entry
   2) `assets/inst_desc/*.json` 语义
   3) fixture PTX
   4) CTest（或纳入现有 Tier-0）

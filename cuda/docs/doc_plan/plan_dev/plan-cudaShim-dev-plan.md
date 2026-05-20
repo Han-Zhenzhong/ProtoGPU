@@ -72,7 +72,7 @@ Non-goals (MVP):
 2) Add embedded assets generation:
    - CMake generates `src/cudart_shim/assets_embedded.cpp` from:
      - `assets/configs/demo_config.json`
-     - `assets/ptx_isa/demo_ptx64.json` (or the correct default)
+   - `assets/ptx2ir/demo_ptx64.json` (or the correct default)
      - `assets/inst_desc/demo_desc.json` (or the correct default)
 3) Implement `runtime_context.{h,cpp}`:
    - loads config JSON (env/embedded)

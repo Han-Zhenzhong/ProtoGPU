@@ -13,7 +13,7 @@ New instructions can be rapidly prototyped by mapping them to existing **IR oper
 ## Features
 
 - Configurable instruction set (data-driven ISA)
-  - The mapping from PTX instruction shape (`ptx_opcode/type_mod/operand_kinds`) to internal IR ops is driven by the `--ptx-isa` JSON (example: `assets/ptx_isa/demo_ptx64.json`).
+  - The mapping from PTX instruction shape (`ptx_opcode/type_mod/operand_kinds`) to internal IR ops is driven by the `--ptx-isa` JSON (example: `assets/ptx2ir/demo_ptx64.json`).
   - IR op execution semantics are driven by the `--inst-desc` JSON (example: `assets/inst_desc/demo_desc.json`), making it easy to continuously extend via an “incremental coverage matrix”.
   - Entry doc: `docs/doc_user/cli.md`.
 
@@ -208,7 +208,7 @@ More details: `cuda/docs/doc_build/cuda-shim-build.md`, `docs/doc_user/scripts.m
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx_isa/demo_ptx64.json \
+  --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
   --grid 1,1,1 \
@@ -249,7 +249,7 @@ You can also override the default embedded assets:
 
 ```bash
 export GPUSIM_CONFIG=$PWD/assets/configs/demo_config.json
-export GPUSIM_PTX_ISA=$PWD/assets/ptx_isa/demo_ptx64.json
+export GPUSIM_PTX_ISA=$PWD/assets/ptx2ir/demo_ptx64.json
 export GPUSIM_INST_DESC=$PWD/assets/inst_desc/demo_desc.json
 ```
 

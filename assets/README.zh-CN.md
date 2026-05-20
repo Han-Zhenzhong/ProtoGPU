@@ -5,7 +5,7 @@
 - `configs/`：运行配置 JSON（单 kernel / 并行 / 模块化 selectors 等）
 - `inst_desc/`：指令描述 JSON（IR 语义库：ir_op → uops）
 - `ptx/`：示例 PTX 程序
-- `ptx_isa/`：PTX ISA 映射表 JSON（PTX op 形态 → ir_op + operand_kinds）
+- `ptx2ir/`：PTX ISA 映射表 JSON（PTX op 形态 → ir_op + operand_kinds）
 - `workloads/`：WorkloadSpec（streams/commands）示例 JSON（供 `gpu-sim-cli --workload` 使用）
 
 ---
@@ -31,17 +31,17 @@
 
 ---
 
-## inst_desc/、ptx_isa/、ptx/
+## inst_desc/、ptx2ir/、ptx/
 
 这三类文件通常配合使用：
 
 - `ptx/*.ptx`：输入程序（kernel）
-- `ptx_isa/*.json`：把 PTX 指令形态映射到内部 IR 语义条目
+- `ptx2ir/*.json`：把 PTX 指令形态映射到内部 IR 语义条目
 - `inst_desc/*.json`：内部 IR 语义条目对应的 micro-ops 展开规则
 
 默认 demo 组合见：
 - `ptx/demo_kernel.ptx`
-- `ptx_isa/demo_ptx64.json`
+- `ptx2ir/demo_ptx64.json`
 - `inst_desc/demo_desc.json`
 
 ---

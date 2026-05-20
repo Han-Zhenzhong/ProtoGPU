@@ -137,8 +137,8 @@ fi
 if [[ -z "${GPUSIM_CONFIG:-}" && -f "$_GPUSIM_REPO_ROOT/assets/configs/demo_config.json" ]]; then
 	_gpusim_set "GPUSIM_CONFIG" "$_GPUSIM_REPO_ROOT/assets/configs/demo_config.json"
 fi
-if [[ -z "${GPUSIM_PTX_ISA:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ptx_isa/demo_ptx64.json" ]]; then
-	_gpusim_set "GPUSIM_PTX_ISA" "$_GPUSIM_REPO_ROOT/assets/ptx_isa/demo_ptx64.json"
+if [[ -z "${GPUSIM_PTX_ISA:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ptx2ir/demo_ptx64.json" ]]; then
+	_gpusim_set "GPUSIM_PTX_ISA" "$_GPUSIM_REPO_ROOT/assets/ptx2ir/demo_ptx64.json"
 fi
 if [[ -z "${GPUSIM_INST_DESC:-}" && -f "$_GPUSIM_REPO_ROOT/assets/inst_desc/demo_desc.json" ]]; then
 	_gpusim_set "GPUSIM_INST_DESC" "$_GPUSIM_REPO_ROOT/assets/inst_desc/demo_desc.json"

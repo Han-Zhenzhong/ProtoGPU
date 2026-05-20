@@ -20,7 +20,7 @@
 
 在仓库根目录运行时，默认使用：
 - PTX：`assets/demo_ptx/demo_kernel.ptx`
-- PTX ISA map：`assets/ptx_isa/demo_ptx64.json`
+- PTX ISA map：`assets/ptx2ir/demo_ptx64.json`
 - 指令描述（inst_desc）：`assets/inst_desc/demo_desc.json`
 - 配置：`assets/configs/demo_config.json`
 
@@ -29,7 +29,7 @@
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx_isa/demo_ptx64.json \
+  --ptx-isa assets/ptx2ir/demo_ptx64.json \
   --inst-desc assets/inst_desc/demo_desc.json \
   --config assets/configs/demo_config.json \
   --grid 1,1,1 \

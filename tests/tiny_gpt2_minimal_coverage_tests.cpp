@@ -121,7 +121,7 @@ static void test_m1_fma_ldst_predication() {
   Runtime rt(cfg);
 
   const std::string ptx = "tests/fixtures/ptx/m1_fma_ldst_f32.ptx";
-  const std::string isa = "assets/ptx_isa/demo_ptx64.json";
+  const std::string isa = "assets/ptx2ir/demo_ptx64.json";
   const std::string desc = "assets/inst_desc/demo_desc.json";
   const std::string entry = "m1_fma_ldst_f32";
 
@@ -219,7 +219,7 @@ static void test_m4_bra_loop_uniform() {
   Runtime rt(cfg);
 
   const std::string ptx = "tests/fixtures/ptx/m4_bra_loop_u32.ptx";
-  const std::string isa = "assets/ptx_isa/demo_ptx64.json";
+  const std::string isa = "assets/ptx2ir/demo_ptx64.json";
   const std::string desc = "assets/inst_desc/demo_desc.json";
   const std::string entry = "m4_bra_loop_u32";
 
@@ -275,7 +275,7 @@ static void test_oob_st_global_must_fail_fast() {
   Runtime rt(cfg);
 
   const std::string ptx = "tests/fixtures/ptx/mem_oob_st_global_f32.ptx";
-  const std::string isa = "assets/ptx_isa/demo_ptx64.json";
+  const std::string isa = "assets/ptx2ir/demo_ptx64.json";
   const std::string desc = "assets/inst_desc/demo_desc.json";
   const std::string entry = "mem_oob_st_global_f32";
 
@@ -329,7 +329,7 @@ static void test_unalloc_ld_global_must_fail_fast() {
   Runtime rt(cfg);
 
   const std::string ptx = "tests/fixtures/ptx/mem_unalloc_ld_global_f32.ptx";
-  const std::string isa = "assets/ptx_isa/demo_ptx64.json";
+  const std::string isa = "assets/ptx2ir/demo_ptx64.json";
   const std::string desc = "assets/inst_desc/demo_desc.json";
   const std::string entry = "mem_unalloc_ld_global_f32";
 
@@ -374,7 +374,7 @@ static void test_misaligned_ld_global_must_fail_fast() {
   Runtime rt(cfg);
 
   const std::string ptx = "tests/fixtures/ptx/mem_misaligned_ld_global_f32.ptx";
-  const std::string isa = "assets/ptx_isa/demo_ptx64.json";
+  const std::string isa = "assets/ptx2ir/demo_ptx64.json";
   const std::string desc = "assets/inst_desc/demo_desc.json";
   const std::string entry = "mem_misaligned_ld_global_f32";
 
@@ -403,7 +403,7 @@ static void test_unknown_selectors_must_fail_fast() {
   using namespace gpusim;
 
   const std::string ptx = "tests/fixtures/ptx/m4_bra_loop_u32.ptx";
-  const std::string isa = "assets/ptx_isa/demo_ptx64.json";
+  const std::string isa = "assets/ptx2ir/demo_ptx64.json";
   const std::string desc = "assets/inst_desc/demo_desc.json";
   const std::string entry = "m4_bra_loop_u32";
 
