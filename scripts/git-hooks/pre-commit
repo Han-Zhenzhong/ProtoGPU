@@ -39,5 +39,26 @@ else
   echo "[pre-commit] clang-format not found, skipping."
 fi
 
+# 4. clang-tidy (if available and compile DB exists)
+if command -v clang-tidy >/dev/null 2>&1; then
+  if [ -f build/compile_commands.json ]; then
+    echo "[pre-commit] Running clang-tidy..."
+    TIDY_FAIL=0
+    for file in $CPP_FILES; do
+      # Fail commit on any warning/error from enabled checks
+      clang-tidy -p build --warnings-as-errors='*' "$file" || TIDY_FAIL=1
+    done
+    if [ "$TIDY_FAIL" -ne 0 ]; then
+      echo "❌ clang-tidy failed."
+      exit 1
+    fi
+  else
+    echo "[pre-commit] build/compile_commands.json not found, skipping clang-tidy."
+    echo "            Configure with -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+  fi
+else
+  echo "[pre-commit] clang-tidy not found, skipping."
+fi
+
 echo "[pre-commit] Passed."
 exit 0
