@@ -29,7 +29,15 @@ __global__ void warp_reduce_add_kernel(float* out) {
   float x = static_cast<float>(tid + 1u);
   float y = 0.0f;
 
+#if defined(__CUDA_ARCH__) && __has_builtin(__nvvm_warp_reduce_add)
+  y = __nvvm_warp_reduce_add(x);
+  // Requires custom clang/LLVM NVPTX support so this builtin lowers to warp_reduce_add.f32
+  // in generated PTX.
+  // Get custom clang/LLVM from https://github.com/Han-Zhenzhong/llvm-compiler-lab/commit/955ffbeeea464532dde05e469f52d25bab212f61
+  // The custom clang/LLVM commitment includes build guide and notes.
+#else
   asm volatile("warp_reduce_add.f32 %0, %1;" : "=f"(y) : "f"(x));
+#endif
 
   out[tid] = y;
 }
