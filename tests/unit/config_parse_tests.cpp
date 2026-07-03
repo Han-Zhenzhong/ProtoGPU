@@ -41,6 +41,7 @@ int main() {
         "sm_count": 4,
         "parallel": true,
         "deterministic": true,
+        "uop_dispatch_mode": "switch_only",
         "cta_scheduler": "sm_round_robin",
         "warp_scheduler": "round_robin_interleave_step",
         "allow_unknown_selectors": true
@@ -61,6 +62,7 @@ int main() {
     EXPECT_EQ(cfg.sim.sm_count, static_cast<std::uint32_t>(4));
     EXPECT_TRUE(cfg.sim.parallel);
     EXPECT_TRUE(cfg.sim.deterministic);
+    EXPECT_TRUE(cfg.sim.uop_dispatch_mode == UopDispatchMode::SwitchOnly);
 
     EXPECT_EQ(cfg.sim.cta_scheduler, std::string("sm_round_robin"));
     EXPECT_EQ(cfg.sim.warp_scheduler, std::string("round_robin_interleave_step"));
@@ -118,6 +120,20 @@ int main() {
     EXPECT_EQ(cfg.sim.warp_scheduler, std::string("in_order_run_to_completion"));
     EXPECT_EQ(cfg.sim.memory_model, std::string("no_cache_addrspace"));
     EXPECT_TRUE(!cfg.sim.allow_unknown_selectors);
+    EXPECT_TRUE(cfg.sim.uop_dispatch_mode == UopDispatchMode::RegistryFirst);
+  }
+
+  {
+    const std::string json = R"JSON(
+    {
+      "sim": {
+        "uop_dispatch_mode": "not_a_mode"
+      }
+    }
+    )JSON";
+
+    auto cfg = load_app_config_json_text(json);
+    EXPECT_TRUE(cfg.sim.uop_dispatch_mode == UopDispatchMode::RegistryFirst);
   }
 
   if (g_failures) {

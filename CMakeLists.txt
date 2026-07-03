@@ -256,6 +256,18 @@ if (BUILD_TESTING)
   target_link_libraries(gpu-sim-config-parse-tests PRIVATE gpusim_core)
   add_test(NAME gpu-sim-config-parse-tests COMMAND gpu-sim-config-parse-tests)
 
+  add_executable(gpu-sim-uop-registry-tests
+    tests/unit/uop_registry_tests.cpp
+  )
+  target_link_libraries(gpu-sim-uop-registry-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-uop-registry-tests COMMAND gpu-sim-uop-registry-tests)
+
+  add_executable(gpu-sim-uop-dispatch-bridge-tests
+    tests/unit/uop_dispatch_bridge_tests.cpp
+  )
+  target_link_libraries(gpu-sim-uop-dispatch-bridge-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-uop-dispatch-bridge-tests COMMAND gpu-sim-uop-dispatch-bridge-tests)
+
   # GPU sim Tier-0 regression: end-to-end semantic bring-up coverage.
   add_executable(gpu-sim-tiny-gpt2-mincov-tests
     tests/tiny_gpt2_minimal_coverage_tests.cpp

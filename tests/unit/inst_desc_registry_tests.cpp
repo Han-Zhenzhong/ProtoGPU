@@ -191,6 +191,7 @@ void test_warp_reduce_add_uop_parses_and_looks_up() {
   if (desc) {
     EXPECT_TRUE(!desc->uops.empty());
     EXPECT_TRUE(desc->uops[0].op == MicroOpOp::WarpReduceAdd);
+    EXPECT_TRUE(desc->uops[0].op_name == std::string("WARP_REDUCE_ADD"));
   }
 }
 
@@ -297,6 +298,7 @@ void test_shfl_uop_parses_and_looks_up() {
   if (desc) {
     EXPECT_TRUE(!desc->uops.empty());
     EXPECT_TRUE(desc->uops[0].op == MicroOpOp::Shfl);
+    EXPECT_TRUE(desc->uops[0].op_name == std::string("SHFL"));
   }
 }
 
