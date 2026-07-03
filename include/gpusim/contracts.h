@@ -127,6 +127,7 @@ struct MicroOpAttrs final {
 struct MicroOp final {
   MicroOpKind kind = MicroOpKind::Exec;
   MicroOpOp op = MicroOpOp::Mov;
+  std::string op_name;
   std::vector<Operand> inputs;
   std::vector<Operand> outputs;
   MicroOpAttrs attrs;

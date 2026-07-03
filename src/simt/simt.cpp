@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <limits>
 #include <mutex>
+#include <stdexcept>
 #include <sstream>
 #include <thread>
 
@@ -31,8 +32,96 @@ static std::string format_inst_sig(const InstRecord& inst) {
   return oss.str();
 }
 
+static void register_or_throw(UopHandlerRegistry& reg,
+                              const UopKey& key,
+                              UopHandlerFn fn,
+                              const char* category) {
+  UopHandlerMetadata meta;
+  meta.display_name = key.op_name;
+  meta.category = category;
+  if (!reg.register_handler(key, std::move(fn), std::move(meta))) {
+    throw std::runtime_error("SimtExecutor: failed to register uop handler for " + key.op_name);
+  }
+}
+
 SimtExecutor::SimtExecutor(SimConfig cfg, DescriptorRegistry registry, ObsControl& obs, IMemoryModel& mem)
-    : cfg_(cfg), registry_(std::move(registry)), obs_(obs), mem_(mem), mem_unit_(mem_) {}
+    : cfg_(cfg),
+      registry_(std::move(registry)),
+      obs_(obs),
+      mem_(mem),
+      exec_(&uop_registry_, cfg_.uop_dispatch_mode),
+      ctrl_(&uop_registry_, cfg_.uop_dispatch_mode),
+      mem_unit_(mem_, &uop_registry_, cfg_.uop_dispatch_mode) {
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "MOV"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "CVT"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "ADD"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "MUL"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "SHL"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "SHFL"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "FMA"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "WARP_REDUCE_ADD"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "SETP"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return exec_.step_switch_only(uop, warp, o);
+                    },
+                    "exec");
+
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Mem, "LD"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return mem_unit_.step_switch_only(uop, warp, o);
+                    },
+                    "mem");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Mem, "ST"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return mem_unit_.step_switch_only(uop, warp, o);
+                    },
+                    "mem");
+
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Control, "BRA"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return ctrl_.step_switch_only(uop, warp, o);
+                    },
+                    "ctrl");
+  register_or_throw(uop_registry_, UopKey{MicroOpKind::Control, "RET"},
+                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
+                      return ctrl_.step_switch_only(uop, warp, o);
+                    },
+                    "ctrl");
+
+  uop_registry_.freeze();
+}
 
 SimResult SimtExecutor::run(const KernelImage& kernel) {
   LaunchConfig launch;
@@ -489,19 +578,11 @@ SimResult SimtExecutor::run(const KernelImage& kernel, const LaunchConfig& launc
       bool any_ret_masked = false;
       for (const auto& uop : uops) {
         auto uop_name = [&]() -> std::string {
-          switch (uop.op) {
-          case MicroOpOp::Mov: return "MOV";
-          case MicroOpOp::Add: return "ADD";
-          case MicroOpOp::Mul: return "MUL";
-          case MicroOpOp::Shl: return "SHL";
-          case MicroOpOp::Fma: return "FMA";
-          case MicroOpOp::Setp: return "SETP";
-          case MicroOpOp::Ld: return "LD";
-          case MicroOpOp::St: return "ST";
-          case MicroOpOp::Bra: return "BRA";
-          case MicroOpOp::Ret: return "RET";
-          }
-          return "UOP";
+          const auto resolved = canonicalize_uop_name(uop.op_name.empty() ? micro_op_enum_to_name(uop.op) : uop.op_name);
+          const UopKey key{uop.kind, resolved};
+          if (const auto* md = uop_registry_.metadata(key)) return md->display_name;
+          obs_.counter("uop.dispatch.name_fallback");
+          return resolved;
         }();
         obs_.emit(Event{ next_ts_local(),
                         (uop.kind == MicroOpKind::Exec

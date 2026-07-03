@@ -4,6 +4,7 @@
 #include "gpusim/instruction_desc.h"
 #include "gpusim/memory.h"
 #include "gpusim/observability.h"
+#include "gpusim/uop_registry.h"
 #include "gpusim/units.h"
 
 #include <cstdint>
@@ -28,6 +29,7 @@ struct SimConfig final {
   std::string warp_scheduler = "in_order_run_to_completion";
   std::string memory_model = "no_cache_addrspace";
   bool allow_unknown_selectors = false;
+  UopDispatchMode uop_dispatch_mode = UopDispatchMode::RegistryFirst;
 };
 
 struct SimResult final {
@@ -46,6 +48,7 @@ public:
 private:
   SimConfig cfg_;
   DescriptorRegistry registry_;
+  UopHandlerRegistry uop_registry_;
   Expander expander_;
   ObsControl& obs_;
   IMemoryModel& mem_;

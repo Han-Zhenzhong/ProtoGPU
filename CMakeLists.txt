@@ -11,6 +11,7 @@ add_library(gpusim_core
   src/common/contracts.cpp
   src/observability/observability.cpp
   src/instruction/descriptor_registry.cpp
+  src/instruction/uop_registry.cpp
   src/instruction/ptx_isa.cpp
   src/instruction/expander.cpp
   src/frontend/parser.cpp

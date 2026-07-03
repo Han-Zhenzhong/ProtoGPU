@@ -1,6 +1,7 @@
 #pragma once
 
 #include "gpusim/contracts.h"
+#include "gpusim/uop_registry.h"
 
 #include <optional>
 #include <string>
@@ -18,6 +19,7 @@ struct DescriptorRegistryLoadOptions final {
 struct UopTemplate final {
   MicroOpKind kind = MicroOpKind::Exec;
   MicroOpOp op = MicroOpOp::Mov;
+  std::string op_name;
   std::vector<int> in_operand_idx;
   std::vector<int> out_operand_idx;
 };

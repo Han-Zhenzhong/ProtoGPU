@@ -3,6 +3,7 @@
 #include "gpusim/json.h"
 
 #include <fstream>
+#include <cctype>
 #include <limits>
 #include <sstream>
 #include <stdexcept>
@@ -89,6 +90,18 @@ static std::string slurp(const std::string& path) {
   return ss.str();
 }
 
+static std::string to_lower_copy(std::string s) {
+  for (auto& ch : s) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+  return s;
+}
+
+static UopDispatchMode parse_dispatch_mode(const std::string& s) {
+  const auto v = to_lower_copy(s);
+  if (v == "switch_only") return UopDispatchMode::SwitchOnly;
+  if (v == "registry_first") return UopDispatchMode::RegistryFirst;
+  return UopDispatchMode::RegistryFirst;
+}
+
 AppConfig load_app_config_json_text(const std::string& text) {
   AppConfig cfg;
   auto root = gpusim::json::parse(text);
@@ -121,6 +134,9 @@ AppConfig load_app_config_json_text(const std::string& text) {
     }
     if (auto* allow = so.find("allow_unknown_selectors") != so.end() ? &so.at("allow_unknown_selectors") : nullptr) {
       cfg.sim.allow_unknown_selectors = allow->as_bool();
+    }
+    if (auto* dm = so.find("uop_dispatch_mode") != so.end() ? &so.at("uop_dispatch_mode") : nullptr) {
+      cfg.sim.uop_dispatch_mode = parse_dispatch_mode(dm->as_string());
     }
   }
 

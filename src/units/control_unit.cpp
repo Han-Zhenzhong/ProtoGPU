@@ -3,6 +3,21 @@
 namespace gpusim {
 
 StepResult ControlUnit::step(const MicroOp& uop, WarpState& warp, ObsControl& obs) {
+  if (mode_ == UopDispatchMode::SwitchOnly || reg_ == nullptr) {
+    return step_switch_only(uop, warp, obs);
+  }
+
+  const UopKey key{MicroOpKind::Control,
+                   canonicalize_uop_name(uop.op_name.empty() ? micro_op_enum_to_name(uop.op) : uop.op_name)};
+  if (const auto* fn = reg_->lookup(key)) {
+    return (*fn)(uop, warp, obs);
+  }
+
+  obs.counter("uop.dispatch.registry_miss.ctrl");
+  return step_switch_only(uop, warp, obs);
+}
+
+StepResult ControlUnit::step_switch_only(const MicroOp& uop, WarpState& warp, ObsControl& obs) {
   StepResult r;
   if (warp.done) {
     r.warp_done = true;

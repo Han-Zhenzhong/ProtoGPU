@@ -121,7 +121,8 @@ void DescriptorRegistry::load_json_text(const std::string& text, const Descripto
       UopTemplate ut;
       try {
         ut.kind = parse_uop_kind(uo.at("kind").as_string());
-        ut.op = parse_uop_op(uo.at("op").as_string());
+        ut.op_name = canonicalize_uop_name(uo.at("op").as_string());
+        ut.op = parse_uop_op(ut.op_name);
       } catch (const std::exception& e) {
         throw std::runtime_error("DescriptorRegistry: insts[" + std::to_string(inst_idx) + "].uops[" +
                                  std::to_string(uop_idx) + "]: " + e.what());

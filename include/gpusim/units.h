@@ -3,6 +3,7 @@
 #include "gpusim/contracts.h"
 #include "gpusim/memory.h"
 #include "gpusim/observability.h"
+#include "gpusim/uop_registry.h"
 
 #include <cstdint>
 #include <optional>
@@ -40,21 +41,46 @@ struct WarpState final {
 
 class ExecCore final {
 public:
+  explicit ExecCore(const UopHandlerRegistry* reg = nullptr,
+                    UopDispatchMode mode = UopDispatchMode::RegistryFirst)
+      : reg_(reg), mode_(mode) {}
+
   StepResult step(const MicroOp& uop, WarpState& warp, ObsControl& obs);
+  StepResult step_switch_only(const MicroOp& uop, WarpState& warp, ObsControl& obs);
+
+private:
+  const UopHandlerRegistry* reg_ = nullptr;
+  UopDispatchMode mode_ = UopDispatchMode::RegistryFirst;
 };
 
 class ControlUnit final {
 public:
+  explicit ControlUnit(const UopHandlerRegistry* reg = nullptr,
+                       UopDispatchMode mode = UopDispatchMode::RegistryFirst)
+      : reg_(reg), mode_(mode) {}
+
   StepResult step(const MicroOp& uop, WarpState& warp, ObsControl& obs);
+  StepResult step_switch_only(const MicroOp& uop, WarpState& warp, ObsControl& obs);
+
+private:
+  const UopHandlerRegistry* reg_ = nullptr;
+  UopDispatchMode mode_ = UopDispatchMode::RegistryFirst;
 };
 
 class MemUnit final {
 public:
-  explicit MemUnit(IMemoryModel& mem) : mem_(mem) {}
+  explicit MemUnit(IMemoryModel& mem,
+                   const UopHandlerRegistry* reg = nullptr,
+                   UopDispatchMode mode = UopDispatchMode::RegistryFirst)
+      : mem_(mem), reg_(reg), mode_(mode) {}
+
   StepResult step(const MicroOp& uop, WarpState& warp, ObsControl& obs);
+  StepResult step_switch_only(const MicroOp& uop, WarpState& warp, ObsControl& obs);
 
 private:
   IMemoryModel& mem_;
+  const UopHandlerRegistry* reg_ = nullptr;
+  UopDispatchMode mode_ = UopDispatchMode::RegistryFirst;
 
   // Minimal Local memory model for bring-up: sparse byte-addressable storage.
   // Keyed by a per-thread unique address (derived from CTA + lane + local offset).
