@@ -21,6 +21,7 @@ This directory provides two entry points:
 
 - Unit tests: run `gpu-sim-tests` / `ctest`
 - Integration tests: run `gpu-sim-cli` demo paths and validate key outputs/artifacts
+- Dispatch A/B equivalence: run `scripts/compare_dispatch_modes.sh` to compare `switch_only` vs `registry_first` on the same workload/config while ignoring known registry-only telemetry keys
 
 On Linux/WSL, integration tests will also try to run an end-to-end CUDA Runtime shim demo regression (if `cuda/demo/demo` exists and the shim has been built):
 
@@ -69,6 +70,8 @@ You can also use `CONFIG=Debug|Release` for multi-config:
 
 ```bash
 CONFIG=Release bash scripts/run_integration_tests.sh build
+
+bash scripts/compare_dispatch_modes.sh build assets/workloads/smoke_single_stream.json assets/sim_configs/sim_simple_config.json
 ```
 
 ## Tier-0 (merge gate)

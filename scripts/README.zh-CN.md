@@ -17,6 +17,7 @@
 
 - 单元测试：运行 `gpu-sim-tests` / `ctest`
 - 集成测试：运行 `gpu-sim-cli` 的 demo 路径并校验关键输出/产物
+- 调度模式 A/B 等价性：运行 `scripts/compare_dispatch_modes.sh`，在同一 workload/config 上比较 `switch_only` 与 `registry_first`，并忽略已知仅注册表路径产生的 telemetry key
 
 在 Linux/WSL 上，集成测试还会尝试跑一个 CUDA Runtime shim 的端到端 demo 回归（如果 `cuda/demo/demo` 可执行且 shim 已构建）：
 - `scripts/run_cuda_shim_e2e_demo_integration.sh`
@@ -62,6 +63,8 @@ bash scripts/clean_all_builds.sh
 
 ```bash
 CONFIG=Release bash scripts/run_integration_tests.sh build
+
+bash scripts/compare_dispatch_modes.sh build assets/workloads/smoke_single_stream.json assets/sim_configs/sim_simple_config.json
 
 ```
 
