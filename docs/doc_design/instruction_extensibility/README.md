@@ -12,6 +12,9 @@ This folder contains detailed design documents for the 4-phase refactor plan to 
 6. [Phase 3 - Development Guide](phase3_development.md)
 7. [Phase 4 - Fragment Instruction Assets + Build-Time Merge](phase4_fragment_and_merge.md)
 8. [Phase 4 - Development Guide](phase4_development.md)
+9. [Post-Phase2 - Family Migration Backlog](family_migration_backlog.md)
+10. [Predicate/Control Family - Registry-Owned Design](predicate_control_family_design.md)
+11. [Predicate/Control Family - Development Guide](predicate_control_family_development.md)
 
 
 ## Scope Baseline
