@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cstdint>
 
 namespace gpusim {
 
@@ -41,8 +42,46 @@ std::string micro_op_enum_to_name(MicroOpOp op) {
   case MicroOpOp::St: return "ST";
   case MicroOpOp::Bra: return "BRA";
   case MicroOpOp::Ret: return "RET";
+  case MicroOpOp::Unknown: return "UNKNOWN";
   }
   return "UOP";
+}
+
+std::optional<MicroOpOp> micro_op_name_to_enum(const std::string& op_name) {
+  const auto s = canonicalize_uop_name(op_name);
+  if (s == "MOV") return MicroOpOp::Mov;
+  if (s == "CVT") return MicroOpOp::Cvt;
+  if (s == "ADD") return MicroOpOp::Add;
+  if (s == "MUL") return MicroOpOp::Mul;
+  if (s == "SHL") return MicroOpOp::Shl;
+  if (s == "SHFL") return MicroOpOp::Shfl;
+  if (s == "FMA") return MicroOpOp::Fma;
+  if (s == "WARP_REDUCE_ADD") return MicroOpOp::WarpReduceAdd;
+  if (s == "SETP") return MicroOpOp::Setp;
+  if (s == "LD") return MicroOpOp::Ld;
+  if (s == "ST") return MicroOpOp::St;
+  if (s == "BRA") return MicroOpOp::Bra;
+  if (s == "RET") return MicroOpOp::Ret;
+  return std::nullopt;
+}
+
+OpId resolve_uop_id(MicroOpKind kind, const std::string& op_name) {
+  // Deterministic FNV-1a hash over kind + canonicalized op name.
+  constexpr std::uint32_t kOffset = 2166136261u;
+  constexpr std::uint32_t kPrime = 16777619u;
+
+  std::string key;
+  key.reserve(op_name.size() + 4);
+  key.push_back(static_cast<char>('0' + static_cast<int>(kind)));
+  key.push_back(':');
+  key += canonicalize_uop_name(op_name);
+
+  std::uint32_t h = kOffset;
+  for (unsigned char c : key) {
+    h ^= static_cast<std::uint32_t>(c);
+    h *= kPrime;
+  }
+  return h == 0u ? 1u : h;
 }
 
 bool UopHandlerRegistry::register_handler(const UopKey& key,

@@ -14,11 +14,16 @@ struct DescriptorRegistryLoadOptions final {
   // When true, unknown JSON keys at any level (root/inst/uop) will cause load-time failure.
   // Default is false to preserve bring-up/backward-compat behavior.
   bool strict_keys = false;
+
+  // When true, unresolved op names (not in the legacy enum mapping) are rejected at load time.
+  // Default is false so migrated ops can be onboarded without enum edits.
+  bool strict_op_resolution = false;
 };
 
 struct UopTemplate final {
   MicroOpKind kind = MicroOpKind::Exec;
   MicroOpOp op = MicroOpOp::Mov;
+  OpId op_id = 0;
   std::string op_name;
   std::vector<int> in_operand_idx;
   std::vector<int> out_operand_idx;

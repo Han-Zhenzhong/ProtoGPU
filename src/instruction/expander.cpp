@@ -21,7 +21,9 @@ std::vector<MicroOp> Expander::expand(const InstRecord& inst, const InstDesc& de
     MicroOp u;
     u.kind = t.kind;
     u.op = t.op;
-    u.op_name = t.op_name.empty() ? micro_op_enum_to_name(t.op) : t.op_name;
+    u.op_id = t.op_id;
+    u.op_name = t.op_name.empty() ? micro_op_enum_to_name(t.op) : canonicalize_uop_name(t.op_name);
+    if (u.op_id == 0) u.op_id = resolve_uop_id(u.kind, u.op_name);
     u.attrs.type = ty;
     u.attrs.space = sp;
     u.attrs.flags = inst.mods.flags;

@@ -31,6 +31,7 @@ using SmId = std::uint64_t;
 using StreamId = std::uint64_t;
 using CmdId = std::uint64_t;
 using EventId = std::uint64_t;
+using OpId = std::uint32_t;
 
 using PC = std::int64_t; // InstList index
 
@@ -116,6 +117,7 @@ enum class MicroOpOp : std::uint16_t {
   St,
   Bra,
   Ret,
+  Unknown,
 };
 
 struct MicroOpAttrs final {
@@ -127,6 +129,7 @@ struct MicroOpAttrs final {
 struct MicroOp final {
   MicroOpKind kind = MicroOpKind::Exec;
   MicroOpOp op = MicroOpOp::Mov;
+  OpId op_id = 0;
   std::string op_name;
   std::vector<Operand> inputs;
   std::vector<Operand> outputs;

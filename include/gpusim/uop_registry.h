@@ -3,6 +3,7 @@
 #include "gpusim/contracts.h"
 
 #include <functional>
+#include <optional>
 #include <string>
 #include <unordered_map>
 
@@ -58,5 +59,7 @@ private:
 
 std::string canonicalize_uop_name(const std::string& s);
 std::string micro_op_enum_to_name(MicroOpOp op);
+std::optional<MicroOpOp> micro_op_name_to_enum(const std::string& op_name);
+OpId resolve_uop_id(MicroOpKind kind, const std::string& op_name);
 
 } // namespace gpusim

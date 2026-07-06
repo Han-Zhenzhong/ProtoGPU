@@ -2,34 +2,54 @@
 
 #include "gpusim/json.h"
 
+#include <algorithm>
+#include <cctype>
 #include <fstream>
 #include <unordered_set>
+#include <unordered_map>
 #include <sstream>
 
 namespace gpusim {
-
-static MicroOpOp parse_uop_op(const std::string& s) {
-  if (s == "MOV") return MicroOpOp::Mov;
-  if (s == "CVT") return MicroOpOp::Cvt;
-  if (s == "ADD") return MicroOpOp::Add;
-  if (s == "MUL") return MicroOpOp::Mul;
-  if (s == "SHL") return MicroOpOp::Shl;
-  if (s == "SHFL") return MicroOpOp::Shfl;
-  if (s == "FMA") return MicroOpOp::Fma;
-  if (s == "WARP_REDUCE_ADD") return MicroOpOp::WarpReduceAdd;
-  if (s == "SETP") return MicroOpOp::Setp;
-  if (s == "LD") return MicroOpOp::Ld;
-  if (s == "ST") return MicroOpOp::St;
-  if (s == "BRA") return MicroOpOp::Bra;
-  if (s == "RET") return MicroOpOp::Ret;
-  throw std::runtime_error("DescriptorRegistry: unknown uop op: " + s);
-}
 
 static MicroOpKind parse_uop_kind(const std::string& s) {
   if (s == "EXEC") return MicroOpKind::Exec;
   if (s == "CTRL") return MicroOpKind::Control;
   if (s == "MEM") return MicroOpKind::Mem;
   throw std::runtime_error("DescriptorRegistry: unknown uop kind: " + s);
+}
+
+static std::string trim_ascii_copy(const std::string& s) {
+  std::size_t b = 0;
+  while (b < s.size() && std::isspace(static_cast<unsigned char>(s[b]))) ++b;
+  std::size_t e = s.size();
+  while (e > b && std::isspace(static_cast<unsigned char>(s[e - 1]))) --e;
+  return s.substr(b, e - b);
+}
+
+static std::string lower_ascii_copy(std::string s) {
+  std::transform(s.begin(), s.end(), s.begin(),
+                 [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+  return s;
+}
+
+static std::string canonicalize_operand_kind_name(const std::string& s) {
+  static const std::unordered_map<std::string, std::string> kAliases = {
+      {"reg", "reg"},
+      {"register", "reg"},
+      {"pred", "pred"},
+      {"predicate", "pred"},
+      {"imm", "imm"},
+      {"immediate", "imm"},
+      {"addr", "addr"},
+      {"address", "addr"},
+      {"symbol", "symbol"},
+      {"special", "special"},
+  };
+
+  const auto k = lower_ascii_copy(trim_ascii_copy(s));
+  auto it = kAliases.find(k);
+  if (it == kAliases.end()) return "";
+  return it->second;
 }
 
 static void validate_known_keys(const gpusim::json::Object& obj,
@@ -106,7 +126,12 @@ void DescriptorRegistry::load_json_text(const std::string& text, const Descripto
     d.opcode = io.at("opcode").as_string();
     d.type_mod = io.at("type_mod").as_string();
     for (const auto& ok : io.at("operand_kinds").as_array()) {
-      d.operand_kinds.push_back(ok.as_string());
+      const auto resolved = canonicalize_operand_kind_name(ok.as_string());
+      if (resolved.empty()) {
+        throw std::runtime_error("DescriptorRegistry: insts[" + std::to_string(inst_idx) +
+                                 "]: unknown operand kind: " + ok.as_string());
+      }
+      d.operand_kinds.push_back(resolved);
     }
     const auto& uops = io.at("uops").as_array();
     for (std::size_t uop_idx = 0; uop_idx < uops.size(); ++uop_idx) {
@@ -122,7 +147,17 @@ void DescriptorRegistry::load_json_text(const std::string& text, const Descripto
       try {
         ut.kind = parse_uop_kind(uo.at("kind").as_string());
         ut.op_name = canonicalize_uop_name(uo.at("op").as_string());
-        ut.op = parse_uop_op(ut.op_name);
+        if (ut.op_name.empty()) {
+          throw std::runtime_error("unknown uop op: empty");
+        }
+        ut.op_id = resolve_uop_id(ut.kind, ut.op_name);
+        if (const auto maybe_op = micro_op_name_to_enum(ut.op_name)) {
+          ut.op = *maybe_op;
+        } else if (options.strict_op_resolution) {
+          throw std::runtime_error("unknown uop op: " + ut.op_name);
+        } else {
+          ut.op = MicroOpOp::Unknown;
+        }
       } catch (const std::exception& e) {
         throw std::runtime_error("DescriptorRegistry: insts[" + std::to_string(inst_idx) + "].uops[" +
                                  std::to_string(uop_idx) + "]: " + e.what());
