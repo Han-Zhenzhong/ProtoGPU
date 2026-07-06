@@ -137,11 +137,11 @@ fi
 if [[ -z "${GPUSIM_CONFIG:-}" && -f "$_GPUSIM_REPO_ROOT/assets/sim_configs/sim_simple_config.json" ]]; then
 	_gpusim_set "GPUSIM_CONFIG" "$_GPUSIM_REPO_ROOT/assets/sim_configs/sim_simple_config.json"
 fi
-if [[ -z "${GPUSIM_PTX_ISA:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ptx2ir/ptx64_ir_maps.json" ]]; then
-	_gpusim_set "GPUSIM_PTX_ISA" "$_GPUSIM_REPO_ROOT/assets/ptx2ir/ptx64_ir_maps.json"
+if [[ -z "${GPUSIM_PTX_ISA:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ptx2ir/ptx64_ir_maps.generated.json" ]]; then
+	_gpusim_set "GPUSIM_PTX_ISA" "$_GPUSIM_REPO_ROOT/assets/ptx2ir/ptx64_ir_maps.generated.json"
 fi
-if [[ -z "${GPUSIM_INST_DESC:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ir2uop/ir_uop_maps.json" ]]; then
-	_gpusim_set "GPUSIM_INST_DESC" "$_GPUSIM_REPO_ROOT/assets/ir2uop/ir_uop_maps.json"
+if [[ -z "${GPUSIM_INST_DESC:-}" && -f "$_GPUSIM_REPO_ROOT/assets/ir2uop/ir_uop_maps.generated.json" ]]; then
+	_gpusim_set "GPUSIM_INST_DESC" "$_GPUSIM_REPO_ROOT/assets/ir2uop/ir_uop_maps.generated.json"
 fi
 
 if [[ $_GPUSIM_IS_SOURCED -eq 1 ]]; then

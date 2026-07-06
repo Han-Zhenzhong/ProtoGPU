@@ -1,0 +1,466 @@
+{
+  "insts": [
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "s32"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "s64"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "s32"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "s64"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "add",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "bra",
+      "operand_kinds": [
+        "imm"
+      ],
+      "ptx_opcode": "bra",
+      "type_mod": ""
+    },
+    {
+      "ir_op": "cvt",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "cvt",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "cvta",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "fma",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "fma",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "fma",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "fma",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "ld",
+      "operand_kinds": [
+        "reg",
+        "addr"
+      ],
+      "ptx_opcode": "ld",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "ld",
+      "operand_kinds": [
+        "reg",
+        "addr"
+      ],
+      "ptx_opcode": "ld",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "ld",
+      "operand_kinds": [
+        "reg",
+        "addr"
+      ],
+      "ptx_opcode": "ld",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "ld",
+      "operand_kinds": [
+        "reg",
+        "symbol"
+      ],
+      "ptx_opcode": "ld",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "ld",
+      "operand_kinds": [
+        "reg",
+        "symbol"
+      ],
+      "ptx_opcode": "ld",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "b32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "b32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "special"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "symbol"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "mov",
+      "operand_kinds": [
+        "reg",
+        "symbol"
+      ],
+      "ptx_opcode": "mov",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "mul",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "mul",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "mul",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "mul",
+      "type_mod": "s32"
+    },
+    {
+      "ir_op": "mul",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "mul",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "ret",
+      "operand_kinds": [],
+      "ptx_opcode": "ret",
+      "type_mod": ""
+    },
+    {
+      "ir_op": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "setp",
+      "type_mod": "s32"
+    },
+    {
+      "ir_op": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "setp",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "setp",
+      "type_mod": "s32"
+    },
+    {
+      "ir_op": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "setp",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm",
+        "imm",
+        "reg"
+      ],
+      "ptx_opcode": "shfl",
+      "type_mod": "b32"
+    },
+    {
+      "ir_op": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "shfl",
+      "type_mod": "b32"
+    },
+    {
+      "ir_op": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "imm",
+        "reg"
+      ],
+      "ptx_opcode": "shfl",
+      "type_mod": "b32"
+    },
+    {
+      "ir_op": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "shfl",
+      "type_mod": "b32"
+    },
+    {
+      "ir_op": "shl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "ptx_opcode": "shl",
+      "type_mod": ""
+    },
+    {
+      "ir_op": "st",
+      "operand_kinds": [
+        "addr",
+        "reg"
+      ],
+      "ptx_opcode": "st",
+      "type_mod": "f32"
+    },
+    {
+      "ir_op": "st",
+      "operand_kinds": [
+        "addr",
+        "reg"
+      ],
+      "ptx_opcode": "st",
+      "type_mod": "u32"
+    },
+    {
+      "ir_op": "st",
+      "operand_kinds": [
+        "addr",
+        "reg"
+      ],
+      "ptx_opcode": "st",
+      "type_mod": "u64"
+    },
+    {
+      "ir_op": "warp_reduce_add",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "ptx_opcode": "warp_reduce_add",
+      "type_mod": "f32"
+    }
+  ]
+}

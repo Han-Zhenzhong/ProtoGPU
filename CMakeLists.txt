@@ -6,6 +6,52 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
+
+set(GPUSIM_PTX2IR_FRAGMENT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/fragments")
+set(GPUSIM_IR2UOP_FRAGMENT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets/ir2uop/fragments")
+set(GPUSIM_PTX2IR_GENERATED_JSON "${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/ptx64_ir_maps.generated.json")
+set(GPUSIM_IR2UOP_GENERATED_JSON "${CMAKE_CURRENT_SOURCE_DIR}/assets/ir2uop/ir_uop_maps.generated.json")
+set(GPUSIM_ASSET_MERGE_REPORT "${CMAKE_CURRENT_BINARY_DIR}/generated/asset_merge/asset_merge_report.json")
+
+file(GLOB_RECURSE GPUSIM_PTX2IR_FRAGMENT_FILES CONFIGURE_DEPENDS
+  "${GPUSIM_PTX2IR_FRAGMENT_DIR}/*.json"
+)
+file(GLOB_RECURSE GPUSIM_IR2UOP_FRAGMENT_FILES CONFIGURE_DEPENDS
+  "${GPUSIM_IR2UOP_FRAGMENT_DIR}/*.json"
+)
+
+add_custom_command(
+  OUTPUT
+    ${GPUSIM_PTX2IR_GENERATED_JSON}
+    ${GPUSIM_IR2UOP_GENERATED_JSON}
+    ${GPUSIM_ASSET_MERGE_REPORT}
+  COMMAND ${Python3_EXECUTABLE}
+          ${CMAKE_CURRENT_SOURCE_DIR}/tools/generators/merge_instruction_assets.py
+          merge
+          --ptx-fragments-dir ${GPUSIM_PTX2IR_FRAGMENT_DIR}
+          --desc-fragments-dir ${GPUSIM_IR2UOP_FRAGMENT_DIR}
+          --ptx-schema ${CMAKE_CURRENT_SOURCE_DIR}/schemas/ptx_isa.schema.json
+          --desc-schema ${CMAKE_CURRENT_SOURCE_DIR}/schemas/inst_desc.schema.json
+          --ptx-output ${GPUSIM_PTX2IR_GENERATED_JSON}
+          --desc-output ${GPUSIM_IR2UOP_GENERATED_JSON}
+          --report-output ${GPUSIM_ASSET_MERGE_REPORT}
+  DEPENDS
+    ${CMAKE_CURRENT_SOURCE_DIR}/tools/generators/merge_instruction_assets.py
+    ${CMAKE_CURRENT_SOURCE_DIR}/schemas/ptx_isa.schema.json
+    ${CMAKE_CURRENT_SOURCE_DIR}/schemas/inst_desc.schema.json
+    ${GPUSIM_PTX2IR_FRAGMENT_FILES}
+    ${GPUSIM_IR2UOP_FRAGMENT_FILES}
+  VERBATIM
+)
+
+add_custom_target(gpusim-merge-instruction-assets
+  DEPENDS
+    ${GPUSIM_PTX2IR_GENERATED_JSON}
+    ${GPUSIM_IR2UOP_GENERATED_JSON}
+    ${GPUSIM_ASSET_MERGE_REPORT}
+)
+
 add_library(gpusim_core
   src/common/json.cpp
   src/common/contracts.cpp
@@ -32,6 +78,8 @@ add_library(gpusim_core
   src/runtime/workload.cpp
   src/simt/warp_scheduler.cpp
 )
+
+add_dependencies(gpusim_core gpusim-merge-instruction-assets)
 
 # gpusim_core is linked into shared libraries (e.g. the CUDA runtime shim),
 # so it must be built as position-independent code on ELF platforms.
@@ -62,14 +110,14 @@ add_custom_command(
   COMMAND ${CMAKE_COMMAND}
           -DOUT=${GPUSIM_CUDART_SHIM_EMBED_CPP}
           -DCONFIG_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/sim_configs/sim_simple_config.json
-          -DPTX_ISA_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/ptx64_ir_maps.json
-          -DINST_DESC_JSON=${CMAKE_CURRENT_SOURCE_DIR}/assets/ir2uop/ir_uop_maps.json
+          -DPTX_ISA_JSON=${GPUSIM_PTX2IR_GENERATED_JSON}
+          -DINST_DESC_JSON=${GPUSIM_IR2UOP_GENERATED_JSON}
           -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_cudart_shim_assets.cmake
   DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/cmake/generate_cudart_shim_assets.cmake
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/sim_configs/sim_simple_config.json
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/ptx2ir/ptx64_ir_maps.json
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/ir2uop/ir_uop_maps.json
+    ${GPUSIM_PTX2IR_GENERATED_JSON}
+    ${GPUSIM_IR2UOP_GENERATED_JSON}
   VERBATIM
 )
 
@@ -113,6 +161,17 @@ endif()
 include(CTest)
 if (BUILD_TESTING)
   # GPU sim unit tests: core parser / ISA mapping / semantic execution coverage.
+  add_test(
+    NAME gpu-sim-asset-merge-validate
+    COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tools/generators/merge_instruction_assets.py
+            validate
+            --ptx-fragments-dir ${GPUSIM_PTX2IR_FRAGMENT_DIR}
+            --desc-fragments-dir ${GPUSIM_IR2UOP_FRAGMENT_DIR}
+            --ptx-schema ${CMAKE_CURRENT_SOURCE_DIR}/schemas/ptx_isa.schema.json
+            --desc-schema ${CMAKE_CURRENT_SOURCE_DIR}/schemas/inst_desc.schema.json
+  )
+
   add_executable(gpu-sim-tests
     tests/unit/ptx_isa_mapper_tests.cpp
   )

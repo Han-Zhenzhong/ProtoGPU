@@ -14,8 +14,8 @@ namespace {
 
 struct Args final {
   std::string ptx = "assets/demo_ptx/demo_kernel.ptx";
-  std::string ptx_isa = "assets/ptx2ir/ptx64_ir_maps.json";
-  std::string inst_desc = "assets/ir2uop/ir_uop_maps.json";
+  std::string ptx_isa = "assets/ptx2ir/ptx64_ir_maps.generated.json";
+  std::string inst_desc = "assets/ir2uop/ir_uop_maps.generated.json";
   std::string config = "assets/sim_configs/sim_simple_config.json";
   std::string trace_out = "out/trace.jsonl";
   std::string stats_out = "out/stats.json";

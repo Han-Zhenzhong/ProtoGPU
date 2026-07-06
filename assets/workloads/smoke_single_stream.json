@@ -11,8 +11,8 @@
   "modules": {
     "demo": {
       "ptx": "assets/demo_ptx/demo_kernel.ptx",
-      "ptx_isa": "assets/ptx2ir/ptx64_ir_maps.json",
-      "inst_desc": "assets/ir2uop/ir_uop_maps.json"
+      "ptx_isa": "assets/ptx2ir/ptx64_ir_maps.generated.json",
+      "inst_desc": "assets/ir2uop/ir_uop_maps.generated.json"
     }
   },
   "streams": {

@@ -1,0 +1,999 @@
+{
+  "insts": [
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "s32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "s64",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "s32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "s64",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "add",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "bra",
+      "operand_kinds": [
+        "imm"
+      ],
+      "type_mod": "",
+      "uops": [
+        {
+          "in": [
+            0
+          ],
+          "kind": "CTRL",
+          "op": "BRA",
+          "out": []
+        }
+      ]
+    },
+    {
+      "opcode": "cvt",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "CVT",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "fma",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2,
+            3
+          ],
+          "kind": "EXEC",
+          "op": "FMA",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "fma",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2,
+            3
+          ],
+          "kind": "EXEC",
+          "op": "FMA",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "ld",
+      "operand_kinds": [
+        "reg",
+        "addr"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "MEM",
+          "op": "LD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "ld",
+      "operand_kinds": [
+        "reg",
+        "addr"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "MEM",
+          "op": "LD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "ld",
+      "operand_kinds": [
+        "reg",
+        "addr"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "MEM",
+          "op": "LD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "ld",
+      "operand_kinds": [
+        "reg",
+        "symbol"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "MEM",
+          "op": "LD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "ld",
+      "operand_kinds": [
+        "reg",
+        "symbol"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "MEM",
+          "op": "LD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "type_mod": "b32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "imm"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "type_mod": "b32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "special"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mov",
+      "operand_kinds": [
+        "reg",
+        "symbol"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "MOV",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mul",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "MUL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mul",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "s32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "MUL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "mul",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "MUL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "ret",
+      "operand_kinds": [],
+      "type_mod": "",
+      "uops": [
+        {
+          "in": [],
+          "kind": "CTRL",
+          "op": "RET",
+          "out": []
+        }
+      ]
+    },
+    {
+      "opcode": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "s32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "SETP",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "SETP",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "s32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "SETP",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "setp",
+      "operand_kinds": [
+        "pred",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "SETP",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm",
+        "imm",
+        "reg"
+      ],
+      "type_mod": "b32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": "EXEC",
+          "op": "SHFL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "b32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": "EXEC",
+          "op": "SHFL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "imm",
+        "reg"
+      ],
+      "type_mod": "b32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": "EXEC",
+          "op": "SHFL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "shfl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "reg",
+        "reg",
+        "reg"
+      ],
+      "type_mod": "b32",
+      "uops": [
+        {
+          "in": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": "EXEC",
+          "op": "SHFL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "shl",
+      "operand_kinds": [
+        "reg",
+        "reg",
+        "imm"
+      ],
+      "type_mod": "",
+      "uops": [
+        {
+          "in": [
+            1,
+            2
+          ],
+          "kind": "EXEC",
+          "op": "SHL",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "st",
+      "operand_kinds": [
+        "addr",
+        "reg"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            0,
+            1
+          ],
+          "kind": "MEM",
+          "op": "ST",
+          "out": []
+        }
+      ]
+    },
+    {
+      "opcode": "st",
+      "operand_kinds": [
+        "addr",
+        "reg"
+      ],
+      "type_mod": "u32",
+      "uops": [
+        {
+          "in": [
+            0,
+            1
+          ],
+          "kind": "MEM",
+          "op": "ST",
+          "out": []
+        }
+      ]
+    },
+    {
+      "opcode": "st",
+      "operand_kinds": [
+        "addr",
+        "reg"
+      ],
+      "type_mod": "u64",
+      "uops": [
+        {
+          "in": [
+            0,
+            1
+          ],
+          "kind": "MEM",
+          "op": "ST",
+          "out": []
+        }
+      ]
+    },
+    {
+      "opcode": "warp_reduce_add",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "type_mod": "f32",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "WARP_REDUCE_ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "warp_reduce_add",
+      "operand_kinds": [
+        "reg",
+        "reg"
+      ],
+      "type_mod": "",
+      "uops": [
+        {
+          "in": [
+            1
+          ],
+          "kind": "EXEC",
+          "op": "WARP_REDUCE_ADD",
+          "out": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
