@@ -28,7 +28,7 @@ fi
 
 if command -v ctest >/dev/null 2>&1; then
   echo "[unit] running via ctest (unit-only; build dir: $BUILD_DIR, config: $CONFIG)"
-  ctest --test-dir "$BUILD_DIR" -C "$CONFIG" -V -R "^(gpu-sim-(tests|inst-desc-tests|simt-tests|memory-tests|observability-contract-tests|public-api-tests|builtins-tests|config-parse-tests|uop-registry-tests|uop-dispatch-bridge-tests|tiny-gpt2-mincov-tests)|cudart-shim-(smoke-tests|streaming-tests))$"
+  ctest --test-dir "$BUILD_DIR" -C "$CONFIG" -V -R "^(gpu-sim-(tests|inst-desc-tests|simt-tests|memory-tests|observability-contract-tests|public-api-tests|builtins-tests|config-parse-tests|uop-registry-tests|uop-dispatch-bridge-tests|shfl-validator-tests|shfl-handler-tests|shfl-differential-tests|tiny-gpt2-mincov-tests)|cudart-shim-(smoke-tests|streaming-tests))$"
   exit 0
 fi
 
@@ -45,6 +45,9 @@ TESTS=(
   "gpu-sim-config-parse-tests"
   "gpu-sim-uop-registry-tests"
   "gpu-sim-uop-dispatch-bridge-tests"
+  "gpu-sim-shfl-validator-tests"
+  "gpu-sim-shfl-handler-tests"
+  "gpu-sim-shfl-differential-tests"
   "gpu-sim-tiny-gpt2-mincov-tests"
   "cudart-shim-streaming-tests"
 )

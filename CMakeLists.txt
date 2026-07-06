@@ -271,6 +271,24 @@ if (BUILD_TESTING)
   target_link_libraries(gpu-sim-uop-dispatch-bridge-tests PRIVATE gpusim_core)
   add_test(NAME gpu-sim-uop-dispatch-bridge-tests COMMAND gpu-sim-uop-dispatch-bridge-tests)
 
+  add_executable(gpu-sim-shfl-validator-tests
+    tests/unit/instruction_families/shfl_validator_tests.cpp
+  )
+  target_link_libraries(gpu-sim-shfl-validator-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-shfl-validator-tests COMMAND gpu-sim-shfl-validator-tests)
+
+  add_executable(gpu-sim-shfl-handler-tests
+    tests/unit/instruction_families/shfl_handler_tests.cpp
+  )
+  target_link_libraries(gpu-sim-shfl-handler-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-shfl-handler-tests COMMAND gpu-sim-shfl-handler-tests)
+
+  add_executable(gpu-sim-shfl-differential-tests
+    tests/unit/instruction_families/shfl_differential_tests.cpp
+  )
+  target_link_libraries(gpu-sim-shfl-differential-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-shfl-differential-tests COMMAND gpu-sim-shfl-differential-tests)
+
   # GPU sim Tier-0 regression: end-to-end semantic bring-up coverage.
   add_executable(gpu-sim-tiny-gpt2-mincov-tests
     tests/tiny_gpt2_minimal_coverage_tests.cpp
