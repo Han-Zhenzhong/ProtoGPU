@@ -1,6 +1,7 @@
 #include "gpusim/simt.h"
 
 #include "gpusim/json.h"
+#include "gpusim/instruction_families/shfl/shfl_register.h"
 #include "gpusim/scheduler.h"
 #include "gpusim/simt_scheduler.h"
 
@@ -77,11 +78,9 @@ SimtExecutor::SimtExecutor(SimConfig cfg, DescriptorRegistry registry, ObsContro
                       return exec_.step_switch_only(uop, warp, o);
                     },
                     "exec");
-  register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "SHFL"},
-                    [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
-                      return exec_.step_switch_only(uop, warp, o);
-                    },
-                    "exec");
+  if (!instruction_families::shfl::register_shfl_family(uop_registry_)) {
+    throw std::runtime_error("SimtExecutor: failed to register SHFL family");
+  }
   register_or_throw(uop_registry_, UopKey{MicroOpKind::Exec, "FMA"},
                     [this](const MicroOp& uop, WarpState& warp, ObsControl& o) {
                       return exec_.step_switch_only(uop, warp, o);

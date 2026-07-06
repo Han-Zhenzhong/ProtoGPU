@@ -12,6 +12,9 @@ add_library(gpusim_core
   src/observability/observability.cpp
   src/instruction/descriptor_registry.cpp
   src/instruction/uop_registry.cpp
+  src/instruction/families/shfl/shfl_validator.cpp
+  src/instruction/families/shfl/shfl_handler.cpp
+  src/instruction/families/shfl/shfl_register.cpp
   src/instruction/ptx_isa.cpp
   src/instruction/expander.cpp
   src/frontend/parser.cpp
