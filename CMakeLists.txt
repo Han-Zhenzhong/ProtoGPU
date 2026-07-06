@@ -271,6 +271,24 @@ if (BUILD_TESTING)
   target_link_libraries(gpu-sim-uop-dispatch-bridge-tests PRIVATE gpusim_core)
   add_test(NAME gpu-sim-uop-dispatch-bridge-tests COMMAND gpu-sim-uop-dispatch-bridge-tests)
 
+  add_executable(gpu-sim-descriptor-resolution-tests
+    tests/unit/descriptor_resolution_tests.cpp
+  )
+  target_link_libraries(gpu-sim-descriptor-resolution-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-descriptor-resolution-tests COMMAND gpu-sim-descriptor-resolution-tests)
+
+  add_executable(gpu-sim-operand-parser-tests
+    tests/unit/operand_parser_tests.cpp
+  )
+  target_link_libraries(gpu-sim-operand-parser-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-operand-parser-tests COMMAND gpu-sim-operand-parser-tests)
+
+  add_executable(gpu-sim-dual-representation-tests
+    tests/unit/dual_representation_tests.cpp
+  )
+  target_link_libraries(gpu-sim-dual-representation-tests PRIVATE gpusim_core)
+  add_test(NAME gpu-sim-dual-representation-tests COMMAND gpu-sim-dual-representation-tests)
+
   add_executable(gpu-sim-shfl-validator-tests
     tests/unit/instruction_families/shfl_validator_tests.cpp
   )

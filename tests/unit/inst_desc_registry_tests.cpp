@@ -124,7 +124,7 @@ void test_strict_rejects_unknown_root_key() {
   EXPECT_CONTAINS(msg, "root");
 }
 
-void test_unknown_uop_has_context_in_message() {
+void test_unknown_uop_is_allowed_in_non_strict_resolution() {
   using namespace gpusim;
 
   const std::string json = R"JSON(
@@ -143,7 +143,55 @@ void test_unknown_uop_has_context_in_message() {
   )JSON";
 
   DescriptorRegistry reg;
-  const std::string msg = must_throw_message([&]() { reg.load_json_text(json); });
+  reg.load_json_text(json);
+
+  InstRecord inst;
+  inst.opcode = "mov";
+  inst.mods.type_mod = "u32";
+
+  Operand dst;
+  dst.kind = OperandKind::Reg;
+  dst.type = ValueType::U32;
+  dst.reg_id = 0;
+
+  Operand src;
+  src.kind = OperandKind::Imm;
+  src.type = ValueType::U32;
+  src.imm_i64 = 1;
+  inst.operands = {dst, src};
+
+  const auto desc = reg.lookup(inst);
+  EXPECT_TRUE(desc.has_value());
+  if (desc) {
+    EXPECT_TRUE(desc->uops[0].op == MicroOpOp::Unknown);
+    EXPECT_TRUE(desc->uops[0].op_id != 0u);
+    EXPECT_TRUE(desc->uops[0].op_name == std::string("__BOGUS_OP__"));
+  }
+}
+
+void test_unknown_uop_has_context_in_message_when_strict_resolution_enabled() {
+  using namespace gpusim;
+
+  const std::string json = R"JSON(
+  {
+    "insts": [
+      {
+        "opcode": "mov",
+        "type_mod": "u32",
+        "operand_kinds": ["reg", "imm"],
+        "uops": [
+          { "kind": "EXEC", "op": "__BOGUS_OP__", "in": [1], "out": [0] }
+        ]
+      }
+    ]
+  }
+  )JSON";
+
+  DescriptorRegistryLoadOptions opt;
+  opt.strict_op_resolution = true;
+
+  DescriptorRegistry reg;
+  const std::string msg = must_throw_message([&]() { reg.load_json_text(json, opt); });
   EXPECT_CONTAINS(msg, "insts[0]");
   EXPECT_CONTAINS(msg, "uops[0]");
   EXPECT_CONTAINS(msg, "unknown uop op");
@@ -308,7 +356,8 @@ int main() {
   test_non_strict_allows_unknown_keys();
   test_strict_rejects_unknown_keys();
   test_strict_rejects_unknown_root_key();
-  test_unknown_uop_has_context_in_message();
+  test_unknown_uop_is_allowed_in_non_strict_resolution();
+  test_unknown_uop_has_context_in_message_when_strict_resolution_enabled();
   test_warp_reduce_add_uop_parses_and_looks_up();
   test_cvt_uop_parses_and_looks_up();
   test_shfl_uop_parses_and_looks_up();
