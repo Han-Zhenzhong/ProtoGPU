@@ -4,38 +4,28 @@
 
 ## Overview
 
-This project implements a **semantic GPU execution framework** capable of executing CUDA and PTX programs without requiring a cycle-accurate microarchitectural model.
+ProtoGPU is a **functional GPU simulator** for debugging supported PTX kernels and prototyping instruction semantics. It models what supported instructions do, not how long they take on hardware.
 
-The system provides configurable GPU instruction definitions and modular hardware abstractions, together with a CUDA compatibility shim that enables seamless integration with CUDA C programs.
-
-New instructions can be rapidly prototyped by mapping them to existing **IR operations**, which are internally expanded into a sequence of micro-operations executed by the SIMT semantic engine. This mechanism allows fast validation of instruction semantics and integration feasibility during the **pre-silicon design stage**.
+Run a single PTX kernel or replay a workload with the CLI, embed the C++ runtime, or run the supported CUDA demos through the Linux/WSL shim.
 
 ## Features
 
-- Configurable instruction set (data-driven ISA)
-  - The mapping from PTX instruction shape (`ptx_opcode/type_mod/operand_kinds`) to internal IR ops is driven by the `--ptx-isa` JSON (example: `assets/ptx2ir/ptx64_ir_maps.json`).
-  - IR op execution semantics are driven by the `--inst-desc` JSON (example: `assets/ir2uop/ir_uop_maps.json`), making it easy to continuously extend via an “incremental coverage matrix”.
-  - Entry doc: `docs/doc_user/cli.md`.
+- **Data-driven instructions:** `--ptx-isa` maps PTX instruction forms to IR operations; `--inst-desc` describes how IR operations expand into micro-ops. New forms can reuse existing semantics when the required micro-ops already exist. CMake generates the default maps from the [PTX-to-IR](assets/ptx2ir/fragments/) and [IR-to-micro-op](assets/ir2uop/fragments/) fragments.
+- **Configurable SIMT execution:** The core models warp masks, predication, and supported divergent branches and reconvergence. Simulator configs select supported CTA and warp schedulers, optional host-side parallel execution across simulated SMs, and trace settings. See [architecture selectors](docs/doc_user/modular_hw_sw_mapping.md).
+- **Workload replay and observability:** A workload describes buffers, PTX modules, kernel launches, copies, streams, and event dependencies. The CLI writes JSONL traces and JSON counters for inspection.
 
-- Micro-op (µop) composition and execution
-  - Instruction execution is expanded into micro-ops (Exec/Control/Mem) based on descriptor files and executed by basic execution units; the SIMT core orchestrates warp masks, predication, divergence/reconvergence, and related control.
-  - Design overview: `docs/doc_design/arch_design.md`.
+## Current limitations
 
-- Configurable hardware architecture (replaceable/composable modules)
-  - Key “swappable points” from the hardware block diagram are implemented as configurable software modules (schedulers / memory model / parallel execution mode, etc.), so different profiles can be composed by configuration changes.
-  - User entry: `docs/doc_user/modular_hw_sw_mapping.md`.
-
-- Current external baseline: PTX 6.4 + sm_70 (functional level)
-  - Uses PTX 6.4 (frozen subset) and an sm70 profile as the bring-up and regression anchor; the memory baseline is No-cache + address space classification (global/shared/local/const/param).
-  - Examples and notes: `cuda/demo/README.zh-CN.md`.
-
-- CUDA Runtime shim: run clang-compiled CUDA demos on ProtoGPU
-  - Via a `libcudart.so.12`-compatible shim, a clang-compiled `.cu` demo host binary is redirected at runtime into the ProtoGPU runtime (currently primarily targeting Linux/WSL paths).
-  - User guide: `cuda/docs/doc_user/cuda-shim.md`.
+- **PTX coverage:** ProtoGPU implements a subset of PTX 6.4 with `sm_70` as the functional baseline. A kernel targeting `sm_70` can still use unsupported instructions or operand forms. See the [SM70 profile](docs/doc_spec/sm70_profile.md).
+- **CUDA compatibility:** The [CUDA shim](cuda/docs/doc_user/cuda-shim.md) implements selected CUDA Runtime APIs for clang-built demos on Linux/WSL; it is not a drop-in CUDA runtime. If the shim cannot extract PTX from a fatbin, supported programs can supply text PTX separately. The shim and CLI workload replay enforce stream ordering but do not model execution overlap across streams.
+- **Hardware performance:** `no_cache_addrspace` is the only implemented memory model. It distinguishes global, shared, local, constant, and parameter address spaces, but does not model caches or GPU timing. Steps and traces are for debugging, not for estimating hardware latency or throughput.
+- **Validation scope:** Regression tests cover selected instruction semantics and demo workloads, not broad equivalence with NVIDIA hardware. For example, the [tiny GPT-2 coverage tests](tests/tiny_gpt2_minimal_coverage_tests.cpp) exercise individual kernel primitives rather than running full model inference.
 
 ## Architecture
 
-Source: [docs/doc_spec/gpu_block_diagram.puml](docs/doc_spec/gpu_block_diagram.puml)
+The execution path is PTX parsing and binding, PTX-to-IR mapping, descriptor-driven micro-op expansion, and SIMT execution. See the [architecture design](docs/doc_design/arch_design.md) for module details.
+
+The [hardware design diagram](docs/doc_spec/gpu_block_diagram.puml) shows the broader design, not an inventory of implemented features. It includes unimplemented components such as L1/L2 caches.
 
 ```plantuml
 @startuml
@@ -186,7 +176,7 @@ tex --> noc
 
 ### 1. Build
 
-From the repo root:
+Requirements: a C++17 compiler, CMake 3.20 or newer, Python 3, and Ninja for the commands below. Building the simulator and running the supplied PTX do not require a CUDA toolkit or an NVIDIA GPU. Run the following commands from the repository root.
 
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -199,145 +189,88 @@ Script alternative:
 bash scripts/build_all.sh build Release
 ```
 
-More details: `cuda/docs/doc_build/cuda-shim-build.md`, `docs/doc_user/scripts.md`.
+See the [build guide](docs/doc_build/build.md) and [scripts guide](docs/doc_user/scripts.md).
 
 ### 2. Run the CLI
 
-`gpu-sim-cli` is the minimal runnable entry point. A typical run is:
+Run a single kernel and save its trace and counters under `build/`:
 
 ```bash
 ./build/gpu-sim-cli \
   --ptx assets/demo_ptx/demo_kernel.ptx \
-  --ptx-isa assets/ptx2ir/ptx64_ir_maps.json \
-  --inst-desc assets/ir2uop/ir_uop_maps.json \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.generated.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.generated.json \
   --config assets/sim_configs/sim_simple_config.json \
   --grid 1,1,1 \
   --block 32,1,1 \
-  --trace out/trace.jsonl \
-  --stats out/stats.json
+  --trace build/kernel.trace.jsonl \
+  --stats build/kernel.stats.json
 ```
 
-For the kernel I/O path:
+To run a kernel with a device pointer argument and read back its result, use the built-in I/O demo. It prints `io-demo u32 result: 42`.
 
 ```bash
-./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo
+./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo \
+  --trace build/io.trace.jsonl --stats build/io.stats.json
 ```
 
-More details: `docs/doc_user/cli.md`.
+### 3. Replay a workload
 
-### 3. Embed as a C++ library
-
-If you want to call ProtoGPU from your own C++ program, use the public runtime API in `include/gpusim/runtime.h`.
-
-- File-path entry points mirror the CLI.
-- In-memory entry points accept PTX text and JSON asset text directly.
-- Runtime helpers include host/device allocation and H2D/D2H copies.
-
-More details: `docs/doc_user/public_api.md`.
-
-### 4. Run the CUDA shim demo
-
-On Linux/WSL, run the prebuilt CUDA demo binary against ProtoGPU by pointing the dynamic loader at the repo-built `libcudart.so.12` shim:
+[Simulator configs](assets/sim_configs/) set how the simulator runs, including warp size, scheduling, and tracing. [Workloads](assets/workloads/) specify what to run: buffers, modules, and stream commands. This example declares a host-to-device copy, a kernel launch, and a device-to-host copy.
 
 ```bash
-export LD_LIBRARY_PATH="$PWD/build:${LD_LIBRARY_PATH}"
-export GPUSIM_CUDART_SHIM_LOG=1
-./cuda/demo/demo
+./build/gpu-sim-cli \
+  --config assets/sim_configs/sim_simple_config.json \
+  --workload assets/workloads/smoke_single_stream.json \
+  --trace build/workload.trace.jsonl \
+  --stats build/workload.stats.json
 ```
 
-You can also override the default embedded assets:
+Use either `--workload` or the single-kernel options such as `--ptx` and `--block`, not both. See the [CLI guide](docs/doc_user/cli.md).
+
+### 4. Embed as a C++ library
+
+Use `gpusim::Runtime` from [runtime.h](include/gpusim/runtime.h). The kernel execution APIs accept file paths or in-memory PTX and instruction JSON. The runtime also provides host/device allocation and copies in both directions. See the [public API guide](docs/doc_user/public_api.md).
+
+### 5. Run the CUDA shim demo
+
+On x86-64 Linux/WSL, run the prebuilt CUDA demo with the built `libcudart.so.12` shim and the bundled text PTX. The demo prints `OK` if the result matches the expected values.
 
 ```bash
-export GPUSIM_CONFIG=$PWD/assets/sim_configs/sim_simple_config.json
-export GPUSIM_PTX_ISA=$PWD/assets/ptx2ir/ptx64_ir_maps.json
-export GPUSIM_INST_DESC=$PWD/assets/ir2uop/ir_uop_maps.json
+chmod +x cuda/demo/demo
+LD_LIBRARY_PATH="$PWD/build" \
+  GPUSIM_CUDART_SHIM_PTX_OVERRIDE="$PWD/cuda/demo/demo.ptx" \
+  ./cuda/demo/demo
 ```
 
-More details: `cuda/docs/doc_user/cuda-shim.md`, it introduces how to build your .cu to be executable, how to generate PTX file from your .cu, how to run the executable generated by your .cu with this cuda shim library.
+The shim embeds the default simulator config and generated instruction maps. For asset overrides, text PTX input, and instructions for compiling the `.cu` demos, see the [CUDA shim guide](cuda/docs/doc_user/cuda-shim.md) and [CUDA demo guide](cuda/demo/README.md).
 
-### 5. Run regression scripts
-
-Unit tests:
+### 6. Run regression tests
 
 ```bash
 bash scripts/run_unit_tests.sh build
-```
-
-Integration tests:
-
-```bash
 bash scripts/run_integration_tests.sh build
 ```
 
-More details: `docs/doc_user/scripts.md`.
+CMake builds the tests by default. Some CUDA integration cases require a compatible clang/CUDA toolchain and are skipped if their prerequisites are unavailable. See the [scripts guide](docs/doc_user/scripts.md).
 
 
 ## Documentation
 
-All documents are organized under `docs/`:
+- [User guides](docs/doc_user/) and [build guides](docs/doc_build/)
+- [Architecture designs](docs/doc_design/), [specifications](docs/doc_spec/), [developer notes](docs/doc_dev/), and [plans](docs/doc_plan/)
+- [CUDA shim documentation](cuda/docs/) and [test documentation](tests/README.md)
 
-- docs/doc_build/
-  - Build and release documentation (e.g., how to build the docs site, documentation generation scripts, artifact directory conventions).
+## Repository layout
 
-- docs/doc_design/
-  - Architecture and module design (abstract logic layer).
-  - Includes overall architecture notes and module relationship diagrams (PlantUML) used to define module boundaries, responsibilities, flows, and interface contracts.
-  - Typical contents: architecture design, module layering, key data structures/contracts, end-to-end sequence diagrams.
-
-- docs/doc_dev/
-  - Implementation-facing design and conventions that guide code development (implementation layer).
-  - Typical contents: code directory conventions, module landing plans, class/file split, coding conventions, debugging and development workflows.
-
-- docs/doc_plan/
-  - Planning and roadmap (planning layer).
-  - Used to track design/development plans, task breakdown, acceptance criteria, etc.
-  - Subdirectory convention:
-    - docs/doc_plan/plan_design/: plans and breakdown for abstract design phase (module design order, alignment checklists, etc.).
-    - docs/doc_plan/plan_dev/: plans and breakdown for code development phase.
-    - docs/doc_plan/plan_test/: plans and breakdown for test design and implementation phase.
-
-- docs/doc_spec/
-  - Deterministic descriptions of the target hardware; the simulator is implemented against these descriptions to ensure real practical value.
-
-- docs/doc_tests/
-  - Test design and test case documentation, including guidance for writing test code.
-  - Typical contents: test strategy, golden trace conventions, regression test list, verification methods and coverage scope.
-
-- docs/doc_user/
-  - User-facing documentation (User Guide).
-  - Typical contents: how to run/use tools, CLI/configuration, examples, FAQ.
-
-## Conventions
-
-- Architecture and module relationships follow the PUML diagrams under docs/doc_design; if the text conflicts with diagrams, diagrams win.
-- “Abstract logic design” lives in docs/doc_design / docs/doc_plan; “guidance for code development” lives in docs/doc_dev.
-
-## Code and test directory structure
-
-- src/
-  - Root of functional code; module boundaries and dependency directions follow PUML diagrams in docs/doc_design.
-  - Subdirectories align with PUML packages: common/frontend/instruction/runtime/simt/units/memory/observability/apps.
-
-- tests/
-  - Root of test code.
-  - unit/: single-module tests.
-  - integration/: end-to-end integration path tests (runtime→engines→simt→units→memory→observability).
-  - golden/: golden traces and expected results.
-  - fixtures/: test inputs (PTX, descriptor JSON, configs).
-
-- assets/
-  - Input data assets for running and regression.
-  - ptx/: example PTX.
-  - inst_desc/: instruction descriptor JSON datasets.
-
-- schemas/
-  - Schemas for structured data (e.g., inst_desc.schema.json).
-
-- tools/
-  - Helper tools (e.g., trace viewer, data generators).
-
-- scripts/
-  - Local helper scripts (build/run/test/format, etc.).
+| Path | Contents |
+| --- | --- |
+| [include/gpusim/](include/gpusim/) and [src/](src/) | C++ headers, simulator core, and CLI |
+| [cuda/](cuda/) | CUDA Runtime shim, demos, and shim documentation |
+| [assets/](assets/) | Simulator configs, workloads, PTX demos, instruction fragments, and generated maps |
+| [schemas/](schemas/) | JSON schemas for instruction assets and workloads |
+| [tests/](tests/) and [scripts/](scripts/) | Regression tests, test fixtures, and build/test scripts |
+| [tools/generators/](tools/generators/) | Instruction asset validation and generation |
 
 ## Contributing
 

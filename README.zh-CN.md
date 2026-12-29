@@ -1,96 +1,130 @@
 # ProtoGPU
 
-本仓库以“设计与规划先行”的方式组织 GPU/PTX VM 的设计与开发材料。
+> English version: [README.md](README.md)
 
-## 核心亮点（为什么这个 sim 值得用）
+## 概览
 
-- 指令集可配（data-driven ISA）
-  - PTX 指令形态（`ptx_opcode/type_mod/operand_kinds`）到内部 IR op 的映射由 `--ptx-isa` JSON 驱动（示例：`assets/ptx2ir/ptx64_ir_maps.json`）。
-  - IR op 的执行语义由 `--inst-desc` JSON 驱动（示例：`assets/ir2uop/ir_uop_maps.json`），便于按“增量覆盖矩阵”持续扩展。
-  - 入口文档：`docs/doc_user/cli.md`。
+ProtoGPU 是一个**功能级 GPU 模拟器**，用于调试受支持的 PTX 内核和验证指令语义原型。它模拟指令的执行结果，不模拟指令在真实硬件上的耗时。
 
-- micro-op（微指令）组合执行
-  - 指令执行按描述文件展开为 micro-ops（Exec/Control/Mem），由基础执行单元执行；SIMT core 负责 warp mask、predication、分歧/合流等编排。
-  - 设计总览：`docs/doc_design/arch_design.md`。
+可以通过 CLI 运行单个 PTX 内核或回放工作负载，也可以嵌入 C++ 运行时，或通过 Linux/WSL 上的 CUDA Runtime shim 运行受支持的 CUDA 示例。
 
-- 硬件架构可配（模块可替换/可组合）
-  - 把“硬件块图中的关键可替换点”落实为可配置的软件模块（schedulers / memory model / 并行执行模式等），支持只改配置组合出不同 profile。
-  - 用户入口：`docs/doc_user/modular_hw_sw_mapping.md`。
+## 主要功能
 
-- 当前对外基线：PTX 6.4 + sm_70（功能级）
-  - 以 PTX 6.4（冻结子集）与 sm70 profile 作为 bring-up 与回归锚点；内存基线为 No-cache + 地址空间分类（global/shared/local/const/param）。
-  - 示例与说明：`cuda/demo/README.md`。
+- **数据驱动的指令定义：** `--ptx-isa` 将 PTX 指令形式映射到 IR 操作；`--inst-desc` 定义如何将 IR 操作展开为微操作。如果所需的微操作已实现，新增指令形式可以复用现有语义。CMake 根据 [PTX 到 IR](assets/ptx2ir/fragments/) 和 [IR 到微操作](assets/ir2uop/fragments/) 的片段生成默认映射。
+- **可配置的 SIMT 执行：** 核心模拟 warp 掩码、谓词执行以及受支持的分支分歧与合流。模拟器配置可选择已实现的 CTA 和 warp 调度器，控制模拟 SM 是否在宿主机上并行执行，并设置跟踪选项。参见[架构选择器](docs/doc_user/modular_hw_sw_mapping.md)。
+- **工作负载回放与可观测性：** 工作负载描述缓冲区、PTX 模块、内核启动、内存复制、流和事件依赖。CLI 输出 JSONL 执行轨迹和 JSON 计数器。
 
-- CUDA Runtime shim：让 clang 编译的 CUDA demo 可执行程序接入 ProtoGPU
-  - 通过 `libcudart.so.12` 兼容 shim，把 clang 编译的 `.cu` demo host binary 在运行时重定向到 ProtoGPU runtime（当前以 Linux/WSL 路径为主）。
-  - 用户指南：`cuda/docs/doc_user/cuda-shim.md`。
+## 当前限制
 
-## 文档目录说明
+- **PTX 覆盖范围：** ProtoGPU 实现的是 PTX 6.4 的一个子集，以 `sm_70` 为功能基线。即使内核以 `sm_70` 为目标，也可能使用尚未支持的指令或操作数形式。参见 [SM70 基线说明](docs/doc_spec/sm70_profile.md)。
+- **CUDA 兼容性：** [CUDA shim](cuda/docs/doc_user/cuda-shim.md) 面向 Linux/WSL 上用 clang 构建的示例，仅实现部分 CUDA Runtime API，不能直接替代 CUDA 运行时。如果 shim 无法从 fatbin 提取 PTX，受支持的程序可单独提供文本 PTX。shim 和 CLI 工作负载回放遵循流的执行顺序，但不模拟不同流之间的执行重叠。
+- **硬件性能：** `no_cache_addrspace` 是唯一已实现的内存模型。它区分全局、共享、局部、常量和参数地址空间，但不模拟缓存或 GPU 时序。模拟步数和执行轨迹用于调试，不能用于估算硬件延迟或吞吐量。
+- **验证范围：** 回归测试覆盖部分指令语义和示例工作负载，不代表已与 NVIDIA 硬件做过全面的等价性验证。例如，[tiny GPT-2 覆盖测试](tests/tiny_gpt2_minimal_coverage_tests.cpp)验证的是独立的内核操作，不运行完整的模型推理。
 
-所有文档已统一放在 `docs/` 下：
+## 架构
 
-- docs/doc_build/
-  - 构建与发布相关文档（例如：如何构建文档站点、文档生成脚本说明、产物目录约定）。
+执行流程依次为 PTX 解析与绑定、PTX 到 IR 映射、根据指令描述展开微操作，以及 SIMT 执行。模块细节见[架构设计](docs/doc_design/arch_design.md)。
 
-- docs/doc_design/
-  - 架构与模块设计文档（抽象逻辑层）。
-  - 包含总体架构说明与模块关系图（PlantUML），用于定义模块边界、职责、流程与接口契约。
-  - 典型内容：架构设计、模块分层、关键数据结构/契约、端到端时序图。
+[硬件设计图](README.md#architecture)展示的是总体设计，而不是已实现功能的清单。图中包含 L1/L2 缓存等尚未实现的组件。
 
-- docs/doc_dev/
-  - 面向“指导代码开发”的设计与规范（实现层）。
-  - 典型内容：代码目录结构约定、模块落地方案、类/文件拆分、编码规范、调试与开发流程。
+## 快速开始
 
-- docs/doc_plan/
-  - 规划与路线图（计划层）。
-  - 用于记录设计或开发计划、任务拆解与验收点等。
-  - 子目录约定：
-    - docs/doc_plan/plan_design/：抽象逻辑设计阶段的计划与拆解（模块设计顺序、对齐清单等）。
-    - docs/doc_plan/plan_dev/：代码开发阶段的计划与拆解。
-    - docs/doc_plan/plan_test/：测试设计与测试实现阶段的计划与拆解。
+### 1. 构建
 
-- docs/doc_spec/
-  - 所对标的硬件的确定性描述，simulator总体按照这些描述实现，以保证simulator的实际有效价值。
+需要支持 C++17 的编译器、CMake 3.20 或更高版本、Python 3，以及下列命令使用的 Ninja。构建模拟器和运行仓库提供的 PTX 不需要 CUDA Toolkit 或 NVIDIA GPU。请在仓库根目录执行以下命令。
 
-- docs/doc_tests/
-  - 测试设计与测试用例相关文档，也包含具体指导测试代码开发的文档。
-  - 典型内容：测试策略、golden traces 约定、回归用例清单、验证方法与覆盖范围说明。
+```bash
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
 
-- docs/doc_user/
-  - 面向使用者的文档（User Guide）。
-  - 典型内容：如何运行/使用工具、CLI/配置说明、示例、FAQ。
+也可以使用构建脚本：
 
-## 约定（简要）
+```bash
+bash scripts/build_all.sh build Release
+```
 
-- 架构与模块关系以 docs/doc_design 下的 PUML 图为设计基准；若文字与图冲突，以图为准。
-- “抽象逻辑设计”优先写在 docs/doc_design / docs/doc_plan；“指导代码开发”落到 docs/doc_dev。
+参见[构建指南](docs/doc_build/build.zh-CN.md)和[脚本指南](docs/doc_user/scripts.zh-CN.md)。
 
-## 代码与测试目录结构
+### 2. 使用 CLI 运行单个内核
 
-- src/
-  - 功能代码根目录，模块边界与依赖方向按 docs/doc_design 中的 PUML 图组织。
-  - 子目录与 PUML package 对齐：common/frontend/instruction/runtime/simt/units/memory/observability/apps。
+运行一个内核，并将执行轨迹和计数器保存到 `build/`：
 
-- tests/
-  - 测试代码根目录。
-  - unit/：单模块测试。
-  - integration/：端到端集成路径测试（runtime→engines→simt→units→memory→observability）。
-  - golden/：golden traces 与期望结果。
-  - fixtures/：测试输入（PTX、descriptor JSON、configs）。
+```bash
+./build/gpu-sim-cli \
+  --ptx assets/demo_ptx/demo_kernel.ptx \
+  --ptx-isa assets/ptx2ir/ptx64_ir_maps.generated.json \
+  --inst-desc assets/ir2uop/ir_uop_maps.generated.json \
+  --config assets/sim_configs/sim_simple_config.json \
+  --grid 1,1,1 \
+  --block 32,1,1 \
+  --trace build/kernel.trace.jsonl \
+  --stats build/kernel.stats.json
+```
 
-- assets/
-  - 运行与回归用的输入数据资源。
-  - ptx/：示例 PTX。
-  - inst_desc/：指令描述 JSON 数据集。
+如需传入设备指针参数并读回结果，可以运行内置 I/O 示例。示例会输出 `io-demo u32 result: 42`。
 
-- schemas/
-  - 结构化数据的 schema 定义（例如 inst_desc.schema.json）。
+```bash
+./build/gpu-sim-cli --ptx assets/demo_ptx/write_out.ptx --io-demo \
+  --trace build/io.trace.jsonl --stats build/io.stats.json
+```
 
-- tools/
-  - 辅助工具（例如 trace viewer、数据生成器等）。
+### 3. 回放工作负载
 
-- scripts/
-  - 本地辅助脚本入口（build/run/test/format 等）。
+[模拟器配置](assets/sim_configs/)决定模拟器如何运行，例如 warp 大小、调度策略和跟踪选项。[工作负载](assets/workloads/)决定运行什么，包括缓冲区、模块和流命令。以下示例定义了一次主机到设备复制、一次内核启动和一次设备到主机复制。
+
+```bash
+./build/gpu-sim-cli \
+  --config assets/sim_configs/sim_simple_config.json \
+  --workload assets/workloads/smoke_single_stream.json \
+  --trace build/workload.trace.jsonl \
+  --stats build/workload.stats.json
+```
+
+`--workload` 不能与 `--ptx`、`--block` 等单内核选项同时使用。参见 [CLI 指南](docs/doc_user/cli.zh-CN.md)。
+
+### 4. 嵌入 C++ 库
+
+使用 [runtime.h](include/gpusim/runtime.h) 中的 `gpusim::Runtime`。内核执行 API 支持传入文件路径，或直接传入内存中的 PTX 和指令 JSON。运行时也提供主机和设备缓冲区分配，以及双向内存复制。参见[公共 API 指南](docs/doc_user/public_api.zh-CN.md)。
+
+### 5. 运行 CUDA shim 示例
+
+在 x86-64 Linux/WSL 上，使用构建出的 `libcudart.so.12` shim 和仓库提供的文本 PTX 运行预编译的 CUDA 示例。如果结果符合预期，示例会输出 `OK`。
+
+```bash
+chmod +x cuda/demo/demo
+LD_LIBRARY_PATH="$PWD/build" \
+  GPUSIM_CUDART_SHIM_PTX_OVERRIDE="$PWD/cuda/demo/demo.ptx" \
+  ./cuda/demo/demo
+```
+
+shim 内置默认模拟器配置和生成的指令映射。资源覆盖、文本 PTX 输入及 `.cu` 示例的编译方法见 [CUDA shim 指南](cuda/docs/doc_user/cuda-shim.md)和 [CUDA 示例指南](cuda/demo/README.zh-CN.md)。
+
+### 6. 运行回归测试
+
+```bash
+bash scripts/run_unit_tests.sh build
+bash scripts/run_integration_tests.sh build
+```
+
+CMake 默认构建测试。部分 CUDA 集成用例需要兼容的 clang/CUDA 工具链；缺少所需条件时会跳过。参见[脚本指南](docs/doc_user/scripts.zh-CN.md)。
+
+## 文档
+
+- [用户指南](docs/doc_user/)和[构建指南](docs/doc_build/)
+- [架构设计](docs/doc_design/)、[技术规范](docs/doc_spec/)、[开发文档](docs/doc_dev/)和[计划](docs/doc_plan/)
+- [CUDA shim 文档](cuda/docs/)和[测试文档](tests/README.md)
+
+## 仓库目录
+
+| 路径 | 内容 |
+| --- | --- |
+| [include/gpusim/](include/gpusim/) 和 [src/](src/) | C++ 头文件、模拟器核心和 CLI |
+| [cuda/](cuda/) | CUDA Runtime shim、示例和 shim 文档 |
+| [assets/](assets/) | 模拟器配置、工作负载、PTX 示例、指令片段和生成的映射 |
+| [schemas/](schemas/) | 指令资源和工作负载的 JSON Schema |
+| [tests/](tests/) 和 [scripts/](scripts/) | 回归测试、测试数据和构建与测试脚本 |
+| [tools/generators/](tools/generators/) | 指令资源验证与生成 |
 
 ## License
 

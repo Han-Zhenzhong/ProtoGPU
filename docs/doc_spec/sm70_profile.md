@@ -6,6 +6,7 @@
 - 为后续扩展到其它 `sm_xx` 提供差异承载点
 
 > 说明：这里的 “sm70 profile” 是 ProtoGPU 的工程基线配置与语义边界，并不声称是对真实 NVIDIA Volta（SM70）cycle-accurate 的完整复刻。
+> 关于 Volta 上的 CUDA 编程模型，另见 [SM 7.0 层次结构参考](../../assets/sim_configs/hierarchy_architecture_reference.json)；该 JSON 不是模拟器配置，也不代表 ProtoGPU 已支持其中列出的特性。
 
 ---
 

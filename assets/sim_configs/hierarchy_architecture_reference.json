@@ -1,16 +1,16 @@
 {
     "architecture": {
-        "name": "SM_70 Programmer-Visible Logical Hardware",
+        "name": "CUDA Programming Model on Volta (SM 7.0)",
         "isa_target": "sm_70",
-        "description": "Logical GPU hardware model exposed to CUDA programmers. Physical implementation details that cannot be directly controlled are intentionally hidden.",
+        "description": "Reference for CUDA execution, memory, and synchronization concepts on NVIDIA Volta compute capability 7.0. This is not a ProtoGPU simulator configuration or a statement of simulator support.",
         "notes": [
-            "This view keeps execution, memory, and synchronization concepts that programmers can reason about or influence.",
-            "Internal cluster topology, warp scheduler micro-policy, cache fabric wiring, and exact execution-pipeline counts are hidden implementation details."
+            "The CUDA programming model and the hardware resources that implement it are described separately.",
+            "Physical topology and exact scheduling, routing, and timing are outside the scope of this reference."
         ]
     },
     "programmer_visible_hierarchy": {
         "host_device_boundary": {
-            "name": "Host <-> Device Boundary",
+            "name": "Host-Device Boundary",
             "components": [
                 {
                     "name": "Host CPU",
@@ -18,23 +18,23 @@
                 },
                 {
                     "name": "GPU Device",
-                    "role": "Executes kernels and owns device-visible memory spaces."
+                    "role": "Executes kernels and accesses device memory and other memory made accessible to it."
                 },
                 {
                     "name": "Host-Device Transfer Path",
-                    "role": "Logical path for cudaMemcpy, unified memory migration, and peer-visible transfers. The exact physical bus or bridge is hidden."
+                    "role": "Explicit host-device copies use APIs such as cudaMemcpy. Mapped host memory and CUDA Unified Memory provide other ways for host and device to access data, subject to platform support."
                 }
             ]
         },
         "execution_hierarchy": {
             "kernel": {
-                "role": "A function launched on the GPU."
+                "role": "A device entry function invoked by a launch; each thread in the launch executes an instance of the function."
             },
             "grid": {
-                "role": "A kernel launch instance composed of many thread blocks."
+                "role": "The collection of thread blocks for one kernel launch. For an ordinary launch, blocks must be able to execute independently, in any order, concurrently or serially."
             },
             "thread_block": {
-                "role": "A programmer-defined group of threads that can synchronize and share per-block shared memory.",
+                "role": "A programmer-defined group of threads assigned together to one SM. Threads in the block can synchronize and share per-block shared memory.",
                 "programmer_controls": [
                     "block dimensions",
                     "dynamic shared memory size",
@@ -43,15 +43,15 @@
             },
             "warp": {
                 "size": 32,
-                "role": "The main SIMT execution group visible to programmers for divergence, ballots, shuffles, and warp-level synchronization."
+                "role": "A SIMT group formed from consecutive linear thread IDs within a block (x varies fastest). The final warp may be partial. Volta Independent Thread Scheduling allows threads in a warp to diverge and reconverge at sub-warp granularity; warp collectives require the appropriate participation mask, and code must not assume implicit lockstep."
             },
             "thread": {
-                "role": "The scalar programming context with its own registers, local state, and thread indices."
+                "role": "An execution context with thread-private state and an index within its block."
             }
         },
         "logical_compute_resources": {
             "sm": {
-                "role": "The logical compute target that runs resident thread blocks and their warps.",
+                "role": "A hardware multiprocessor that executes resident thread blocks and their warps. More than one block can be resident on an SM when resources and architectural limits permit.",
                 "programmer_can_influence": [
                     "occupancy via register usage",
                     "occupancy via shared memory usage",
@@ -68,21 +68,21 @@
                 "visibility": "Programmers use them through instructions but do not directly control pipeline routing."
             },
             "tensor_core_operations": {
-                "role": "Matrix-acceleration capability exposed through WMMA or MMA instructions.",
-                "visibility": "Programmers can target this capability explicitly, but exact hardware scheduling remains hidden."
+                "role": "Volta Tensor Cores accelerate matrix multiply-accumulate, including FP16 inputs with FP32 accumulation.",
+                "visibility": "CUDA WMMA exposes this capability as a warp collective. At the PTX level, supported wmma and mma forms depend on the target architecture."
             }
         },
         "memory_spaces": {
             "registers": {
                 "scope": "per thread",
-                "role": "Fastest logical storage for thread-private values.",
+                "role": "Thread-private register storage. Compiler register allocation affects register use and may spill values into local memory.",
                 "programmer_can_influence": [
                     "register pressure through code structure",
                     "occupancy trade-offs caused by register use"
                 ]
             },
             "shared_memory": {
-                "scope": "per thread block on an SM",
+                "scope": "per thread block",
                 "role": "Programmer-managed on-chip memory for communication and data reuse within a block.",
                 "programmer_can_influence": [
                     "layout",
@@ -91,12 +91,12 @@
                 ]
             },
             "local_memory": {
-                "scope": "per thread logical address space",
-                "role": "Holds thread-private data that does not fit in registers or has address-taken semantics."
+                "scope": "per thread",
+                "role": "A thread-private address space backed by device memory, not the register file. The compiler may place spills, large automatic objects, or arrays it cannot place in registers here."
             },
             "global_memory": {
                 "scope": "device-wide",
-                "role": "Main device memory visible to all threads and the host through API operations.",
+                "role": "Memory addressable by device threads with a valid pointer. The host can transfer data to or from device allocations through CUDA APIs; ordinary device allocations are not directly host-dereferenceable.",
                 "programmer_can_influence": [
                     "coalescing behavior via access pattern",
                     "data layout",
@@ -104,34 +104,34 @@
                 ]
             },
             "constant_memory": {
-                "scope": "device-wide read-only",
-                "role": "Read-only memory space optimized for broadcast-like access patterns."
+                "scope": "device-wide; read-only in device code",
+                "role": "Device code can read constant memory, and host code can initialize or update constant symbols through CUDA APIs. Its cache can serve uniform warp reads efficiently."
             },
             "texture_surface_memory": {
-                "scope": "device-wide specialized memory interfaces",
-                "role": "Read or read-write access paths exposed through texture or surface APIs. Exact cache hierarchy is hidden."
+                "scope": "device access interfaces, not separate storage spaces",
+                "role": "Textures provide read-only sampling from bound memory. Surfaces provide reads and writes to compatible CUDA arrays."
             },
             "host_memory": {
-                "scope": "system-wide",
-                "role": "CPU-visible memory that can participate in host-device transfers, mapping, or unified-memory workflows."
+                "scope": "host address space",
+                "role": "Host memory can serve as the source or destination of transfers. Mapped page-locked host memory can also be accessed directly by the device under supported configurations."
             }
         },
         "synchronization_and_communication": {
             "block_level": {
                 "name": "Block Synchronization",
-                "role": "Threads in a block can synchronize and communicate through shared memory."
+                "role": "__syncthreads() is a block-wide barrier that makes prior shared and global memory accesses visible to participating threads in that block."
             },
             "warp_level": {
                 "name": "Warp Synchronization",
-                "role": "Threads in a warp can coordinate through warp intrinsics and warp-scope synchronization."
+                "role": "__syncwarp(mask) synchronizes participating lanes and orders their memory accesses. Masked vote and shuffle intrinsics support warp-level communication but do not by themselves order memory accesses."
             },
             "device_memory_ordering": {
                 "name": "Fences and Atomics",
-                "role": "Programmers can control visibility and ordering through atomics and memory fence instructions."
+                "role": "Fences order memory operations issued by the calling thread at a specified scope; they are not barriers. Atomics provide indivisible operations, but ordering of other accesses depends on the atomic API or instruction and its memory order and scope."
             },
             "streams_and_events": {
                 "name": "Asynchronous Execution Control",
-                "role": "Programmers can orchestrate overlap, ordering, and dependency between kernels and copies using streams and events."
+                "role": "Commands in a stream are ordered. Events can express dependencies across streams. Independent work in different streams may overlap when resources and runtime conditions permit; different streams alone do not guarantee concurrency."
             }
         }
     },
@@ -146,9 +146,8 @@
     ],
     "summary_hierarchy": [
         "Host launches kernels and manages transfers.",
-        "Kernel -> Grid -> Thread Block -> Warp -> Thread is the main execution hierarchy visible to programmers.",
-        "SM is the logical execution target for resident blocks, but its internal scheduling policy is hidden.",
-        "Registers, shared, local, global, constant, texture/surface, and host memory are the main programmer-visible memory spaces.",
-        "Synchronization is exposed at warp, block, and memory-ordering levels through CUDA primitives."
+        "Each kernel launch creates a grid: Grid -> Thread Block -> Warp -> Thread. An SM is the hardware resource that executes resident blocks, not another level of the launch hierarchy.",
+        "CUDA distinguishes device storage spaces from texture/surface access interfaces and host memory.",
+        "Warp and block barriers, scoped memory ordering, and stream/event dependencies serve distinct synchronization purposes."
     ]
 }
