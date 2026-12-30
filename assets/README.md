@@ -2,58 +2,45 @@
 
 > Chinese version: [README.zh-CN.md](README.zh-CN.md)
 
-Built-in inputs and data assets for running and testing.
+Built-in inputs for running and testing ProtoGPU. A simulator config controls **how the simulator runs**; a workload describes **what a particular run does**.
 
-- `configs/`: runtime configuration JSON (single-kernel / parallel / modular selectors, etc.)
-- `inst_desc/`: instruction descriptor JSON (IR semantics library: `ir_op → uops`)
-- `ptx/`: example PTX programs
-- `ptx2ir/`: PTX ISA mapping JSON (PTX instruction form → `ir_op` + `operand_kinds`)
-- `workloads/`: WorkloadSpec (streams/commands) example JSON (for `gpu-sim-cli --workload`)
+## `sim_configs/`: simulator settings
 
----
+Use `--config` in either CLI mode to select simulator settings such as warp size, the step limit, scheduling, and tracing.
 
-## configs/ (runtime configuration)
+| File | Purpose |
+| --- | --- |
+| [sim_simple_config.json](sim_configs/sim_simple_config.json) | CLI default: one simulated SM, serial execution, 32-lane warps, and tracing enabled. Also embedded as the CUDA shim's default config. |
+| [sim_parallel_config.json](sim_configs/sim_parallel_config.json) | Enables host-side parallel execution with two simulated SMs. Use a grid with multiple blocks (for example, `--grid 4,1,1` in single-kernel mode). |
+| [sim_modular_selectors_config.json](sim_configs/sim_modular_selectors_config.json) | Selects `sm_round_robin` for CTA scheduling, `round_robin_interleave_step` for warp scheduling, and `no_cache_addrspace` for memory. |
 
-Common examples:
+[hierarchy_architecture_reference.json](sim_configs/hierarchy_architecture_reference.json) describes the CUDA programming model on Volta; it is not a runnable config or a list of ProtoGPU features. [hierarchy_architecture.json](sim_configs/hierarchy_architecture.json) is an empty placeholder. See the [scheduler and memory selector guide](../docs/doc_user/modular_hw_sw_mapping.md) for supported settings.
 
-- `configs/demo_config.json`
-  - Default demo configuration (serial).
+## `demo_ptx/`, `ptx2ir/`, and `ir2uop/`: single-kernel inputs
 
-- `configs/demo_parallel_config.json`
-  - Multi-SM parallel execution example (one host thread per SM).
-  - Typical pairing: use `--grid 4,1,1` to create multiple CTAs to observe parallelism.
+| Directory | Role | CLI default |
+| --- | --- | --- |
+| [demo_ptx/](demo_ptx/) | Example PTX kernels (`--ptx`) | [demo_kernel.ptx](demo_ptx/demo_kernel.ptx) |
+| [ptx2ir/](ptx2ir/) | Maps PTX instruction forms to IR operations (`--ptx-isa`) | [ptx64_ir_maps.generated.json](ptx2ir/ptx64_ir_maps.generated.json) |
+| [ir2uop/](ir2uop/) | Describes how IR operations expand into micro-ops (`--inst-desc`) | [ir_uop_maps.generated.json](ir2uop/ir_uop_maps.generated.json) |
 
-- `configs/demo_modular_selectors.json`
-  - Modular HW/SW mapping example (profile/components + selectors).
-  - Selects: `cta_scheduler=sm_round_robin`, `warp_scheduler=round_robin_interleave_step`, `memory_model=no_cache_addrspace`.
+Edit the source JSON under [PTX-to-IR fragments](ptx2ir/fragments/) and [IR-to-micro-op fragments](ir2uop/fragments/), not the generated maps. CMake validates and merges both sets of fragments through `gpusim-merge-instruction-assets` as part of the build. The non-generated map files are not the CLI defaults or inputs to this merge. The CUDA shim also embeds the generated maps; its asset overrides are documented in the [shim guide](../cuda/docs/doc_user/cuda-shim.md).
 
-Related docs:
+## `workloads/`: replayable run specifications
 
-- User docs: [docs/doc_user/modular_hw_sw_mapping.md](../docs/doc_user/modular_hw_sw_mapping.md)
-- Build and run: [docs/doc_build/build.md](../docs/doc_build/build.md)
+Use `--workload` with `--config` to replay a [WorkloadSpec](../schemas/workload.schema.json). The workload defines host and device buffers, each module's PTX and instruction map paths, and stream commands such as kernel launches, copies, and event dependencies. Do not combine `--workload` with single-kernel options such as `--ptx`, `--ptx-isa`, `--inst-desc`, `--grid`, or `--block`.
 
----
+- [smoke_single_stream.json](workloads/smoke_single_stream.json): host-to-device copy, `demo_kernel` launch, device-to-host copy, and sync in one stream.
+- [smoke_two_stream_event.json](workloads/smoke_two_stream_event.json): records an event in one stream and waits for it in another, without launching a kernel. This exercises dependency ordering, not concurrent execution.
 
-## inst_desc/, ptx2ir/, ptx/
+After [building ProtoGPU](../docs/doc_build/build.md), run the following from the repository root so the relative paths inside the workload resolve:
 
-These three kinds of files are typically used together:
+```bash
+./build/gpu-sim-cli \
+  --config assets/sim_configs/sim_simple_config.json \
+  --workload assets/workloads/smoke_single_stream.json \
+  --trace build/workload.trace.jsonl \
+  --stats build/workload.stats.json
+```
 
-- `ptx/*.ptx`: input programs (kernels)
-- `ptx2ir/*.json`: maps PTX instruction forms to internal IR semantic entries
-- `inst_desc/*.json`: rules for expanding internal IR semantic entries into micro-ops
-
-Default demo combination:
-
-- `ptx/demo_kernel.ptx`
-- `ptx2ir/demo_ptx64.json`
-- `inst_desc/demo_desc.json`
-
----
-
-## workloads/ (WorkloadSpec)
-
-WorkloadSpec describes replayable streams/commands inputs, used with `gpu-sim-cli --workload <file>`.
-
-Related docs:
-
-- [docs/doc_user/cli.md](../docs/doc_user/cli.md)
+See the [CLI guide](../docs/doc_user/cli.md) for supported workload commands and arguments.
