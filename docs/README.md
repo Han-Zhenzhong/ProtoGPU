@@ -2,55 +2,37 @@
 
 > Chinese version: [README.zh-CN.md](README.zh-CN.md)
 
-This directory contains all documentation for `ProtoGPU`.
+This is the documentation index for the ProtoGPU simulator core. CUDA shim documentation and project articles have separate indexes linked below.
 
-## Quick links
+## Use ProtoGPU
 
-- User docs (how to run / how to configure)
-  - [doc_user/README.md](doc_user/README.md)
-- Build docs (how to compile)
-  - [doc_build/README.md](doc_build/README.md)
-  - [doc_build/build.md](doc_build/build.md)
+- [Quick start and current limitations](../README.md) and [CMake build guide](doc_build/build.md)
+- [CLI guide](doc_user/cli.md) for single-kernel execution, workload replay, JSONL traces, and JSON stats
+- [C++ Runtime API](doc_user/public_api.md) for embedding ProtoGPU
+- [Simulator configs and workload examples](../assets/README.md): `--config` selects simulator settings; `--workload` describes buffers, PTX modules, and stream commands for a run
+- [User guide index](doc_user/README.md) for kernel I/O, multi-SM execution, and architecture selectors
 
-## Design and implementation
+ProtoGPU is a **functional simulator** for a subset of PTX 6.4, with `sm_70` as its baseline. It does not model caches or GPU timing. The [CUDA shim guide](../cuda/docs/doc_user/cuda-shim.md) covers a limited CUDA Runtime API for supported Linux/WSL demos, not general CUDA compatibility.
 
-- Abstract design (module responsibilities, semantics, and flow contracts)
-  - [doc_design/README.md](doc_design/README.md)
-  - Overview (architecture design): [doc_design/arch_design.md](doc_design/arch_design.md)
+## Architecture, implementation, and reference
 
-- Implementation-level design (guidance for coding: types/interfaces/dirs/errors/config/trace)
-  - [doc_dev/README.md](doc_dev/README.md)
+| Area | Start here |
+| --- | --- |
+| Architecture design | [Architecture overview](doc_design/arch_design.md) and [instruction extensibility](doc_design/instruction_extensibility/README.md) |
+| Code walkthroughs | [Implementation diagrams](doc_code_explaination/README.md) for runtime interactions and PTX-to-IR mapping |
+| Developer guidance | [Implementation notes](doc_dev/README.md) for module boundaries, interfaces, and diagnostics |
+| Baselines and background | [PTX 6.4 baseline](doc_spec/ptx64_baseline.md), [SM70 profile](doc_spec/sm70_profile.md), and [simulator and GPU system references](doc_spec/) |
+| Data formats | [JSON schemas](../schemas/README.md) for PTX mappings, instruction descriptors, and workloads |
+| Roadmap | [Overall plan](doc_plan/overall_plan.md) and [implementation plans](doc_plan/plan_dev/) |
 
-## Specs and schemas
+Design diagrams and plans describe intent and may include components that are not implemented. Check the current code and regression tests when verifying behavior.
 
-- Specs / diagrams (PUML, etc.)
-  - [doc_spec/README.md](doc_spec/README.md)
+## Tests and related docs
 
-- JSON schemas (inst_desc / ptx_isa / workload)
-  - [../schemas/README.md](../schemas/README.md)
-
-## Tests and plans
-
-- Test docs
-  - [doc_tests/README.md](doc_tests/README.md)
-
-- Planning docs (roadmap / design plan / dev plan / test plan)
-  - [doc_plan/overall_plan.md](doc_plan/overall_plan.md)
-
-## Related directories
-
-- scripts (build/unit/integration test scripts)
-  - [../scripts/README.md](../scripts/README.md)
-
-- tools (generators / trace viewer, etc.)
-  - [../tools/README.md](../tools/README.md)
-
----
-
-## Conventions
-
-- Docs cross-link using relative paths, and links should work even when opened from the repo root.
-- If text conflicts with PUML diagrams, diagrams win (see each doc_* README for details).
+- [Test layout](../tests/README.md) and [build and test scripts](../scripts/README.md)
+- [Instruction asset generator](../tools/generators/README.md)
+- [CUDA shim documentation index](../cuda/docs/README.md)
+- [Technical article](technical_article/proto_gpu_arxiv.md) and [project blog](../blog/README.md)
 
 ## License
 
