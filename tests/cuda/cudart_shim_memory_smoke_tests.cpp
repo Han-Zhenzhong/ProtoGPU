@@ -1,17 +1,8 @@
-#include "cudart_shim/cuda_abi_min.h"
+#include "cudart_shim/cuda_runtime_api.h"
 
 #include <cstdint>
 #include <cstring>
 #include <iostream>
-
-extern "C" {
-  gpusim_cudart_shim::cudaError_t cudaMalloc(void** devPtr, std::size_t size);
-  gpusim_cudart_shim::cudaError_t cudaFree(void* devPtr);
-  gpusim_cudart_shim::cudaError_t cudaMemcpy(void* dst, const void* src, std::size_t count, gpusim_cudart_shim::cudaMemcpyKind kind);
-  gpusim_cudart_shim::cudaError_t cudaGetLastError();
-  const char* cudaGetErrorString(gpusim_cudart_shim::cudaError_t err);
-}
-
 
 static int fail(const char* where, gpusim_cudart_shim::cudaError_t e) {
   std::cerr << "FAIL " << where << ": " << cudaGetErrorString(e) << " (" << static_cast<int>(e) << ")\n";

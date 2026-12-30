@@ -1,4 +1,4 @@
-#include "cudart_shim/ptx_entry_validate.h"
+#include "cudart_shim/kernel/ptx_entry_validate.h"
 
 #include <cctype>
 #include <optional>

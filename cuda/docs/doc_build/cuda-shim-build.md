@@ -29,7 +29,7 @@ Artifacts:
 - Smoke test: `cudart-shim-smoke-tests`
 
 Notes:
-- The shim implementation lives under `cuda/src/cudart_shim/`.
+- The shim's [exported API declarations](../../src/cudart_shim/cuda_runtime_api.h) and [entry-point definitions](../../src/cudart_shim/exports.cpp) sit directly under [cudart_shim/](../../src/cudart_shim/).
 - The shim links against `gpusim_core` and uses in-memory Runtime APIs.
 
 ---
@@ -132,7 +132,7 @@ ls -la build | grep cudart
 Some toolchains may require GNU ld symbol version scripts.
 
 This repo currently enables symbol versioning for the shim on Linux/WSL:
-- Version script: `cuda/src/cudart_shim/libcudart.so.12.map`
+- Version script: [libcudart.so.12.map](../../src/cudart_shim/libcudart.so.12.map)
 - Linker wiring: root `CMakeLists.txt` adds `-Wl,--version-script=...` to `cudart-shim` when `UNIX AND NOT APPLE`.
 
 If you want to verify the output contains versioned symbols:

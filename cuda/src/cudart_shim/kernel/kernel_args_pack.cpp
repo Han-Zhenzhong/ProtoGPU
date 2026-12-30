@@ -1,4 +1,4 @@
-#include "cudart_shim/kernel_args_pack.h"
+#include "cudart_shim/kernel/kernel_args_pack.h"
 
 #include <algorithm>
 #include <cstdio>

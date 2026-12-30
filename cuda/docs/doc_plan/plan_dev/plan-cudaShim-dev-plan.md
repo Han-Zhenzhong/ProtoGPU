@@ -33,14 +33,14 @@ Non-goals (MVP):
 ### Deliverables
 - New folder `src/cudart_shim/` with a minimal buildable shared library.
 - Export stubs for all required symbols; they compile and link.
-- A minimal internal ABI header `src/cudart_shim/cuda_abi_min.h` (no dependency on real CUDA headers).
+- A minimal internal ABI header `cuda/src/cudart_shim/cuda_abi_min.h` (no dependency on real CUDA headers).
 
 ### Steps
 1) Add shim CMake target to root `CMakeLists.txt`:
    - `add_library(cudart-shim SHARED ...)`
    - `target_link_libraries(... PRIVATE gpusim_core)`
    - Set output name/soname to satisfy `libcudart.so.12` lookup.
-2) Add `src/cudart_shim/exports.cpp` exporting:
+2) Add `cuda/src/cudart_shim/exports.cpp` exporting:
    - `cudaMalloc/cudaFree/cudaMemcpy`
    - `cudaLaunchKernel`
    - `cudaDeviceSynchronize/cudaGetLastError/cudaGetErrorString`

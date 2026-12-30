@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Minimal CUDA Runtime ABI surface needed by cuda/demo/demo.
+// Minimal types used by the CUDA Runtime shim's exported ABI.
 // Avoid depending on CUDA headers; keep ABI-compatible types only.
 
 namespace gpusim_cudart_shim {

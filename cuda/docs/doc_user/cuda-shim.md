@@ -6,6 +6,7 @@ Scope:
 - MVP: Linux/WSL, `cuda/demo/demo` loads `libcudart.so.12` from this repo build.
 - The shim currently implements: `cudaMalloc/cudaFree/cudaMemcpy/cudaMemcpyAsync/cudaDeviceSynchronize/cudaGetLastError/cudaGetErrorString` plus basic stream APIs (`cudaStreamCreate/Destroy/Synchronize/Query`) and the `__cudaRegister*` and `__cudaPush/PopCallConfiguration` hooks.
 - Kernel launch (`cudaLaunchKernel`) is implemented for the demo path using fatbin→PTX extraction + PTX `.param` arg packing.
+- For the complete set of shim entry points and signatures, see [cuda_runtime_api.h](../../src/cudart_shim/cuda_runtime_api.h).
 
 ---
 

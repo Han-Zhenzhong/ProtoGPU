@@ -52,7 +52,7 @@ Non-goals (v1):
    - explicit override is authoritative
    - Runtime and CLI unchanged in v1
 2. Identify the exact code paths that must change:
-   - `cuda/src/cudart_shim/fatbin_registry.cpp`
+   - `cuda/src/cudart_shim/kernel/fatbin_registry.cpp`
    - `cuda/src/cudart_shim/exports.cpp`
    - shim scripts
    - shim docs
@@ -77,7 +77,7 @@ Non-goals (v1):
 - Failure details are represented structurally, not only as ad-hoc strings.
 
 ### Steps
-1. Refactor the current single-file override branch in `cuda/src/cudart_shim/fatbin_registry.cpp` into helper functions for:
+1. Refactor the current single-file override branch in `cuda/src/cudart_shim/kernel/fatbin_registry.cpp` into helper functions for:
    - choosing the platform delimiter
    - trimming ASCII whitespace
    - splitting the env var into ordered path elements

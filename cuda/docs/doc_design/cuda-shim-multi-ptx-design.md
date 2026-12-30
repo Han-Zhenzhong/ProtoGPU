@@ -46,7 +46,7 @@ Scope of this doc:
 Current shim behavior supports an escape hatch through `GPUSIM_CUDART_SHIM_PTX_OVERRIDE`, but only for one PTX text file.
 
 Current implementation details:
-- `FatbinRegistry::extract_ptx_texts_mvp` in `cuda/src/cudart_shim/fatbin_registry.cpp` checks `GPUSIM_CUDART_SHIM_PTX_OVERRIDE`.
+- `FatbinRegistry::extract_ptx_texts_mvp` in `cuda/src/cudart_shim/kernel/fatbin_registry.cpp` checks `GPUSIM_CUDART_SHIM_PTX_OVERRIDE`.
 - If set, it reads exactly one file, validates it with `looks_like_ptx_header`, stores it as the only PTX text for the module, and returns early.
 - `cudaLaunchKernel` in `cuda/src/cudart_shim/exports.cpp` already iterates over `FatbinModule::ptx_texts` and selects the first PTX text containing the requested `.entry`.
 
@@ -176,10 +176,10 @@ Non-goal in v1:
 ### 5.1 Primary implementation area
 
 Primary file:
-- `cuda/src/cudart_shim/fatbin_registry.cpp`
+- `cuda/src/cudart_shim/kernel/fatbin_registry.cpp`
 
 Supporting files:
-- `cuda/src/cudart_shim/fatbin_registry.h`
+- `cuda/src/cudart_shim/kernel/fatbin_registry.h`
 - `cuda/src/cudart_shim/exports.cpp`
 - script and doc files listed later in this document
 
@@ -438,7 +438,7 @@ v1 does not require new Runtime or CLI tests for multi-PTX APIs because Runtime 
 
 ### 10.1 Must change
 
-- `cuda/src/cudart_shim/fatbin_registry.cpp`
+- `cuda/src/cudart_shim/kernel/fatbin_registry.cpp`
 - `scripts/setup_cudart_shim_running_env.sh`
 - `scripts/run_cuda_shim_e2e_demo_integration.sh`
 - `scripts/run_cuda_shim_e2e_streaming_demo_cu.sh`

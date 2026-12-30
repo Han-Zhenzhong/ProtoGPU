@@ -1,7 +1,7 @@
 #pragma once
 
 #include "gpusim/runtime.h"
-#include "cudart_shim/assets_provider.h"
+#include "cudart_shim/assets/assets_provider.h"
 
 #include <mutex>
 #include <optional>

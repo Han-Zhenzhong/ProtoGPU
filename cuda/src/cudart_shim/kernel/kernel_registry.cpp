@@ -1,4 +1,4 @@
-#include "cudart_shim/kernel_registry.h"
+#include "cudart_shim/kernel/kernel_registry.h"
 
 namespace gpusim_cudart_shim {
 

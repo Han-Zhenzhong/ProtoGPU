@@ -1,6 +1,6 @@
-#include "cudart_shim/device_memory.h"
+#include "cudart_shim/memory/device_memory.h"
 
-#include "cudart_shim/error_state.h"
+#include "cudart_shim/runtime/error_state.h"
 
 #include "gpusim/runtime.h"
 

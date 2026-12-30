@@ -1,4 +1,4 @@
-#include "cudart_shim/fatbin_registry.h"
+#include "cudart_shim/kernel/fatbin_registry.h"
 
 #include <algorithm>
 #include <cctype>

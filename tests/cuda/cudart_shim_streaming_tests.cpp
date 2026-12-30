@@ -1,3 +1,5 @@
+#include "cudart_shim/cuda_runtime_api.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -7,41 +9,8 @@
 // A small host-side shim test that exercises streams + async copies.
 // This intentionally avoids depending on CUDA headers/toolkit: it targets the shim ABI.
 
-extern "C" {
-
-typedef int cudaError_t;
-
-typedef void* cudaStream_t;
-
-enum cudaMemcpyKind : int {
-  cudaMemcpyHostToHost = 0,
-  cudaMemcpyHostToDevice = 1,
-  cudaMemcpyDeviceToHost = 2,
-  cudaMemcpyDeviceToDevice = 3,
-  cudaMemcpyDefault = 4,
-};
-
-enum {
-  cudaSuccess = 0,
-};
-
-cudaError_t cudaGetLastError();
-const char* cudaGetErrorString(cudaError_t);
-
-cudaError_t cudaDeviceSynchronize();
-
-cudaError_t cudaMalloc(void** devPtr, std::size_t size);
-cudaError_t cudaFree(void* devPtr);
-
-cudaError_t cudaMemcpyAsync(void* dst, const void* src, std::size_t count, cudaMemcpyKind kind, cudaStream_t stream);
-
-cudaError_t cudaStreamCreate(cudaStream_t* pStream);
-cudaError_t cudaStreamDestroy(cudaStream_t stream);
-cudaError_t cudaStreamSynchronize(cudaStream_t stream);
-}
-
-static void check(cudaError_t err, const char* what) {
-  if (err != cudaSuccess) {
+static void check(gpusim_cudart_shim::cudaError_t err, const char* what) {
+  if (err != gpusim_cudart_shim::cudaSuccess) {
     std::fprintf(stderr, "CUDA error %s: %s\n", what, cudaGetErrorString(err));
     std::exit(1);
   }
@@ -57,6 +26,8 @@ static std::uint32_t pattern(std::uint32_t seed, std::uint32_t i) {
 }
 
 int main() {
+  using namespace gpusim_cudart_shim;
+
   const std::uint32_t n = 4096;
   const std::size_t bytes = static_cast<std::size_t>(n) * sizeof(std::uint32_t);
 

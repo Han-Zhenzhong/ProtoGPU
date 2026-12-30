@@ -1,4 +1,4 @@
-#include "cudart_shim/error_state.h"
+#include "cudart_shim/runtime/error_state.h"
 
 namespace gpusim_cudart_shim {
 

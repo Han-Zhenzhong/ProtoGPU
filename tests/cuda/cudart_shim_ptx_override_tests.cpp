@@ -1,5 +1,5 @@
-#include "cudart_shim/fatbin_registry.h"
-#include "cudart_shim/ptx_entry_validate.h"
+#include "cudart_shim/kernel/fatbin_registry.h"
+#include "cudart_shim/kernel/ptx_entry_validate.h"
 
 #include <cstdio>
 #include <cstdlib>

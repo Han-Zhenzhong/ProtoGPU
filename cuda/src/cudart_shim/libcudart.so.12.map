@@ -1,4 +1,4 @@
-# ELF symbol version script for the CUDA runtime shim.
+# ELF export list and symbol versions for the CUDA runtime shim.
 # This suppresses the loader warning:
 #   "libcudart.so.12: no version information available"
 # by providing a matching symbol version node.

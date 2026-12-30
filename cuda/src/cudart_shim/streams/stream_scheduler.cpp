@@ -1,4 +1,4 @@
-#include "cudart_shim/stream_scheduler.h"
+#include "cudart_shim/streams/stream_scheduler.h"
 
 namespace gpusim_cudart_shim {
 

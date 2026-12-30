@@ -124,16 +124,16 @@ add_custom_command(
 add_library(cudart-shim SHARED
   ${GPUSIM_CUDART_SHIM_EMBED_CPP}
   cuda/src/cudart_shim/exports.cpp
-  cuda/src/cudart_shim/error_state.cpp
-  cuda/src/cudart_shim/assets_provider.cpp
-  cuda/src/cudart_shim/runtime_context.cpp
-  cuda/src/cudart_shim/device_memory.cpp
-  cuda/src/cudart_shim/launch_config_stack.cpp
-  cuda/src/cudart_shim/fatbin_registry.cpp
-  cuda/src/cudart_shim/kernel_registry.cpp
-  cuda/src/cudart_shim/ptx_entry_validate.cpp
-  cuda/src/cudart_shim/kernel_args_pack.cpp
-  cuda/src/cudart_shim/stream_scheduler.cpp
+  cuda/src/cudart_shim/assets/assets_provider.cpp
+  cuda/src/cudart_shim/kernel/fatbin_registry.cpp
+  cuda/src/cudart_shim/kernel/kernel_args_pack.cpp
+  cuda/src/cudart_shim/kernel/kernel_registry.cpp
+  cuda/src/cudart_shim/kernel/launch_config_stack.cpp
+  cuda/src/cudart_shim/kernel/ptx_entry_validate.cpp
+  cuda/src/cudart_shim/memory/device_memory.cpp
+  cuda/src/cudart_shim/runtime/error_state.cpp
+  cuda/src/cudart_shim/runtime/runtime_context.cpp
+  cuda/src/cudart_shim/streams/stream_scheduler.cpp
 )
 
 target_include_directories(cudart-shim PRIVATE
@@ -143,6 +143,7 @@ target_include_directories(cudart-shim PRIVATE
 )
 
 target_link_libraries(cudart-shim PRIVATE gpusim_core)
+target_compile_definitions(cudart-shim PRIVATE GPUSIM_CUDART_SHIM_BUILD)
 
 # Match the loader name expected by Linux demo binaries: libcudart.so.12
 set_target_properties(cudart-shim PROPERTIES
@@ -153,9 +154,11 @@ set_target_properties(cudart-shim PROPERTIES
 
 # Provide ELF symbol versions expected by some clang/NVIDIA-linked demo binaries.
 if (UNIX AND NOT APPLE)
+  set(GPUSIM_CUDART_VERSION_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/cuda/src/cudart_shim/libcudart.so.12.map")
   target_link_options(cudart-shim PRIVATE
-    "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cuda/src/cudart_shim/libcudart.so.12.map"
+    "-Wl,--version-script=${GPUSIM_CUDART_VERSION_SCRIPT}"
   )
+  set_property(TARGET cudart-shim APPEND PROPERTY LINK_DEPENDS "${GPUSIM_CUDART_VERSION_SCRIPT}")
 endif()
 
 include(CTest)
@@ -189,8 +192,8 @@ if (BUILD_TESTING)
   add_test(NAME cudart-shim-smoke-tests COMMAND cudart-shim-smoke-tests)
 
   add_executable(cudart-shim-ptx-override-tests
-    cuda/src/cudart_shim/fatbin_registry.cpp
-    cuda/src/cudart_shim/ptx_entry_validate.cpp
+    cuda/src/cudart_shim/kernel/fatbin_registry.cpp
+    cuda/src/cudart_shim/kernel/ptx_entry_validate.cpp
     tests/cuda/cudart_shim_ptx_override_tests.cpp
   )
   target_include_directories(cudart-shim-ptx-override-tests PRIVATE
@@ -201,6 +204,9 @@ if (BUILD_TESTING)
   # Streaming shim test (no CUDA toolkit required): exercises cudaStream* + cudaMemcpyAsync.
   add_executable(cudart-shim-streaming-tests
     tests/cuda/cudart_shim_streaming_tests.cpp
+  )
+  target_include_directories(cudart-shim-streaming-tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/cuda/src
   )
   target_link_libraries(cudart-shim-streaming-tests PRIVATE cudart-shim)
   add_test(

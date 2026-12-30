@@ -1,4 +1,4 @@
-#include "cudart_shim/launch_config_stack.h"
+#include "cudart_shim/kernel/launch_config_stack.h"
 
 namespace gpusim_cudart_shim {
 

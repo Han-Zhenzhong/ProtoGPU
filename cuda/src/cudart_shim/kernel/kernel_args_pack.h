@@ -1,7 +1,7 @@
 #pragma once
 
 #include "cudart_shim/cuda_abi_min.h"
-#include "cudart_shim/device_memory.h"
+#include "cudart_shim/memory/device_memory.h"
 
 #include "gpusim/abi.h"
 
